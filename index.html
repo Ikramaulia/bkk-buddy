@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#ffefef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BKK Buddy">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="x-old-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Bangkok Trip Buddy</title>
+<meta name="claude:search" content="An offline-friendly Bangkok trip companion in soft blush and sand tones, with a map showing Bangkok's district and province boundaries, train lines and popular places. Tap a place for hours, tickets and costs, then play a tilted 3D route simulation with an animated car, train, boat or walker. Also logs trip expenses in baht and rupiah, like a pocket travel guide and budget tracker.">
+<style>
+:root{color-scheme:light;--paper:#f6f5f2;--sand:#f0ebe3;--rose:#f3d0d7;--blush:#ffefef;--card:#ffffff;--ink:#4a383e;--mute:#9a8a8e;--deep:#c8708a;--line:#ebe3dc;--water:#dde6ea}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{height:100vh;height:100dvh}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Nunito","Quicksand","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+svg.si{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;flex:none}
+button,.pcard,.chip,.acts a{transition:transform .14s ease,background .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+button:active,.pcard:active,.acts a:active{transform:scale(.96)}
+@keyframes pop{0%{transform:scale(.2) translateY(10px);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blush);padding:calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));flex:none;border-bottom:1px solid var(--rose)}
+.hrow{display:flex;align-items:center;gap:10px}
+header h1{margin:0;font-size:clamp(19px,5.6vw,26px);line-height:1.05;letter-spacing:-.3px;font-weight:900}
+.base{margin-left:auto;flex:none;background:var(--rose);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:clamp(11.5px,3.3vw,13px);font-weight:800;white-space:nowrap}
+@media (max-width:359px){.bl{display:none}header h1{font-size:18px}}
+@media (max-height:680px),(orientation:landscape) and (max-height:520px){header p{display:none}}
+@media (orientation:landscape) and (max-height:520px){header{display:flex;gap:10px;align-items:center;padding-bottom:6px}.hrow{flex:none}.search{flex:1}header h1{font-size:18px}.search input,.search button{min-height:38px;padding-block:5px}}
+header p{margin:2px 0 8px;font-size:13px;color:var(--mute)}
+.search{display:flex;gap:8px}
+.search input{flex:1;border:1.5px solid var(--rose);border-radius:999px;padding:9px 16px;font-size:16px;background:var(--card)}
+.search button{border:1.5px solid var(--rose);border-radius:999px;min-width:46px;background:var(--card);min-height:44px}
+</style>
+<header>
+  <div class="hrow"><h1>Bangkok Trip Buddy</h1><span class="base"><i data-i="home"></i> <span class="bl">Base: </span>Pratunam</span></div>
+  <p><b id="cd" style="color:var(--deep)"></b> · 24–28 Des · bisa offline</p>
+  <div class="search"><input id="q" type="search" placeholder="Cari tempat… (pasar malam, kuil, mall)" autocomplete="off"><button id="locBtn" title="Lokasi saya" aria-label="Lokasi saya"><i data-i="locate"></i></button></div>
+</header>
+
+<style>
+main{flex:1;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;overflow:auto;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .28s,transform .28s,visibility 0s .28s}
+.view.on{visibility:visible;opacity:1;transform:none;transition:opacity .28s,transform .28s}
+.view.on .pcard,.view.on .tip,.view.on .fare,.view.on .bars,.view.on .eitem{animation:rise .35s ease both}
+#mapView{overflow:hidden;background:linear-gradient(180deg,var(--blush),var(--paper) 40%)}
+#stage{position:absolute;inset:0;transform-origin:50% 62%;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+#stage.tilt{inset:-55% -45% -5% -45%;transform:perspective(1100px) rotateX(52deg);transform-origin:50% 50%}
+#map{width:100%;height:100%;touch-action:none;display:block;user-select:none}
+.chips{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;z-index:2;transition:opacity .3s}
+.chip{flex:none;border:1.5px solid var(--rose);border-radius:999px;padding:4px 12px;background:var(--card);font-size:14px;font-weight:800;min-height:36px}
+.chip.on{background:var(--rose)}
+.zoom{position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:16px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--rose);background:var(--card);font-size:20px;font-weight:900}
+.legend{position:absolute;left:calc(10px + env(safe-area-inset-left));bottom:16px;max-width:60%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 10px;font-size:12.5px;z-index:2;line-height:1.4}
+.legend summary{font-weight:800;cursor:pointer;min-height:28px;display:flex;align-items:center;list-style:none}.legend summary::-webkit-details-marker{display:none}
+.legend i{display:inline-block;width:18px;height:5px;border-radius:3px;vertical-align:middle;margin-right:5px}
+.toast{position:absolute;left:50%;top:56px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:6px 14px;border-radius:999px;font-size:14px;z-index:30;display:none;max-width:90%;text-align:center}
+body.sim .chips,body.sim .legend,body.sim .zoom{opacity:0;pointer-events:none}
+</style>
+<style>
+#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(170deg,var(--blush),var(--paper) 60%,var(--sand));display:grid;place-items:center;text-align:center;transition:opacity .45s,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .logo{width:104px;height:104px;border-radius:28px;background:var(--rose);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 18px 40px rgba(200,112,138,.28);animation:pop .6s ease both}
+#splash .logo svg.si{width:58px;height:58px;stroke:#fff;stroke-width:1.8}
+#splash h2{margin:0;font-size:28px;font-weight:900;animation:rise .5s .15s ease both}
+#splash p{margin:6px 0 22px;color:var(--mute);animation:rise .5s .25s ease both}
+#splash .cdc{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--rose);border-radius:999px;padding:8px 16px;font-weight:900;color:var(--deep);animation:rise .5s .35s ease both}
+#splash small{display:block;margin-top:26px;color:var(--mute);font-size:12.5px}
+</style>
+<div id="splash" role="dialog" aria-label="Pembuka"><div><div class="logo"><i data-i="pin"></i></div><h2>Bangkok Trip Buddy</h2><p>Teman jalan kalian di Bangkok</p><div class="cdc"><i data-i="plane"></i><span id="cd2"></span></div><small>Ketuk untuk mulai</small></div></div>
+<main>
+  <section id="mapView" class="view on">
+    <div id="stage"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <div class="chips" id="chips"></div>
+    <details class="legend" id="legend"><summary><i data-i="train"></i>&nbsp;Jalur kereta</summary><div><i style="background:#7ccf6e"></i>BTS Sukhumvit</div><div><i style="background:#3e9a62"></i>BTS Silom</div><div><i style="background:#5b86d6"></i>MRT Biru</div><div><i style="background:#c9566a"></i>Airport Rail Link</div><div><i style="background:#d6b24a"></i>Gold Line</div></details>
+    <div class="zoom"><button id="zin" aria-label="Perbesar"><i data-i="plus"></i></button><button id="zout" aria-label="Perkecil"><i data-i="minus"></i></button><button id="zhome" aria-label="Kembali ke Pratunam"><i data-i="home"></i></button></div>
+    <div class="toast" id="toast"></div>
+
+<style>
+.hud{position:absolute;left:8px;right:8px;bottom:8px;background:var(--card);border:1.5px solid var(--rose);border-radius:22px;padding:10px 12px 12px;z-index:20;display:none;max-height:min(52%,440px);overflow:auto;box-shadow:0 10px 30px rgba(120,60,80,.18)}
+body.sim .hud{display:block}
+.hud h3{margin:0;font-size:18px;line-height:1.2}
+.hud .sub{margin:0 0 6px;font-size:13px;color:var(--mute)}
+.mode{display:flex;gap:6px;margin:6px 0}
+.mode button,.ctl button{display:flex;align-items:center;justify-content:center;gap:5px}
+.mode button{flex:1;border:1.5px solid var(--rose);background:var(--paper);border-radius:12px;min-height:40px;font-weight:800;font-size:14px}
+.mode button.on{background:var(--rose)}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}
+.tot div{padding:4px 6px!important}
+.tot div{background:var(--blush);border-radius:14px;padding:6px 8px;text-align:center}
+.tot small{display:block;font-size:11.5px;color:var(--mute);line-height:1.2}
+.tot b{font-size:16px;line-height:1.2}
+.hud:not(.full) .tot small.x{display:none}
+.hud h3{padding-right:4px}
+.steps{display:grid;gap:4px;margin:6px 0}
+.step{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 6px;border-radius:12px;font-size:14px;opacity:.55;transition:all .3s}
+.step.done{opacity:.85}
+.step.now{opacity:1;background:var(--blush);outline:1.5px solid var(--rose)}
+.step .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--sand)}
+.step small{display:block;color:var(--mute);font-size:12px;line-height:1.2}
+.step .c{font-weight:800;font-size:13px;text-align:right}
+.ctl{display:flex;gap:6px}
+.ctl{margin-top:4px}.ctl button{border:0;border-radius:14px;min-height:44px;font-weight:900;background:var(--sand);padding:0 12px}
+.ctl .go{flex:1;background:var(--deep);color:#fff}
+.note{font-size:11.5px;color:var(--mute);margin:6px 0 0}
+@media (orientation:landscape) and (max-height:520px){.hud{left:auto;right:calc(8px + env(safe-area-inset-right));top:8px;bottom:8px;width:min(380px,50%);max-height:none}}
+@media (min-width:700px){.hud{left:auto;right:12px;width:420px;max-height:calc(100% - 24px)}.sheet{left:auto!important;right:12px!important;bottom:12px!important;width:440px;border-radius:24px!important;max-height:calc(100% - 24px)!important;border:1.5px solid var(--rose)}}
+@media (max-width:359px){.tot b{font-size:14px}.mode button,.ctl button{font-size:13px;padding:0 8px}.step{font-size:13px}}
+.hud:not(.full) .step:not(.now),.hud:not(.full) .note,.hud:not(.full) .sub{display:none}
+.more{background:none;border:0;color:var(--deep);font-weight:800;font-size:13px;padding:2px 0;min-height:30px}
+.tot{margin:4px 0}
+</style>
+    <div class="hud" id="hud"></div>
+  </section>
+
+<style>
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px 100px}
+.wrap h2{font-size:26px;line-height:1.1;margin:6px 0 4px;font-weight:900}
+.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.plist{display:grid;gap:8px}
+.pcard{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:10px 12px;border:1.5px solid var(--line);text-align:left;width:100%}
+.pdot{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px}
+.pcard b{display:block;font-size:16.5px;line-height:1.2}
+.pcard small{color:var(--mute);font-size:13px}
+.pcard .fee{margin-left:auto;flex:none;font-weight:800;font-size:14px;text-align:right}
+</style>
+  <section id="listView" class="view"><div class="wrap">
+    <h2>Tempat viral & wajib mampir</h2>
+    <p class="sub">Semua rute dihitung dari base kalian di Pratunam. Ketuk tempat untuk detail & simulasi rute 3D (berangkat & pulang).</p>
+    <div class="plist" id="plist"></div>
+  </div></section>
+
+<style>
+.tip{background:var(--card);border-radius:18px;padding:12px 14px;border:1.5px solid var(--line);margin-bottom:10px}
+.tip h3{margin:0 0 4px;font-size:17px}
+.tip p{margin:0;font-size:15px}
+.fares{display:grid;gap:8px;margin:10px 0 16px}
+.fare{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:10px 12px;border:1.5px solid var(--line)}
+.fare .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px}
+.fare b{display:block;line-height:1.2}
+.fare small{color:var(--mute);font-size:13px;display:block}
+.fare .pr{font-weight:800;text-align:right;font-size:15px}
+.phr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.phr div{background:var(--card);border-radius:14px;padding:8px 10px;border:1.5px solid var(--line);font-size:14px}
+.phr b{display:block;font-size:16px}
+</style>
+  <section id="transView" class="view"><div class="wrap">
+    <h2>Contekan transport</h2>
+    <p class="sub">Harga dicek Desember 2026. Kurs dipakai: 1 THB ≈ Rp<span class="rateTxt">541</span>.</p>
+    <div class="fares" id="fares"></div>
+    <div class="tip"><h3><i data-i="train"></i> Kereta paling aman dari macet</h3><p>Turis bayar tarif sesuai jarak (tarif flat 20 baht hanya untuk warga Thailand yang terdaftar). BTS dan MRT tiketnya terpisah, jadi saat pindah jalur beli tiket lagi.</p></div>
+    <div class="tip"><h3><i data-i="car"></i> Taksi: minta "meter"</h3><p>Argo mulai 35 THB. Kalau sopir menolak argo dan pasang harga borongan, turun saja. Dari bandara ada tambahan 50 THB + tol.</p></div>
+    <div class="tip"><h3><i data-i="tuktuk"></i> Tuk-tuk = pengalaman, bukan hemat</h3><p>Sepakati harga sebelum naik. Cek dulu harga Grab sebagai patokan, lalu tawar lebih murah. Tolak kalau diajak "mampir toko permata".</p></div>
+    <div class="tip"><h3><i data-i="boat"></i> Perahu Chao Phraya</h3><p>Cara cantik ke Wat Arun, ICONSIAM, Asiatique. Naik dari Dermaga Sathorn (BTS Saphan Taksin). Jadwal perahu bisa berubah, cek papan di dermaga.</p></div>
+    <div class="tip"><h3><i data-i="sparkle"></i> Akhir Desember</h3><p>Mall di Ratchaprasong & Siam biasanya ramai dekorasi Natal–Tahun Baru. Rencana tarif kereta gabungan 17–45 THB baru berlaku 1 Jan 2027, setelah kalian pulang.</p></div>
+    <div class="tip" style="border-color:var(--rose)"><h3><i data-i="sos"></i> Nomor penting</h3><p>Polisi turis <b>1155</b> · Darurat medis <b>1669</b> · Polisi <b>191</b> · KBRI Bangkok <b>+66 2 252 3135</b> (cek ulang di situs resmi KBRI). KBRI & RS Bumrungrad ada di filter Penting.</p></div>
+    <h2 style="font-size:22px;margin-top:18px">Kalimat sakti buat sopir</h2>
+    <p class="sub">Tunjukkan nama Thai (label pink) di kartu tempat ke sopir.</p>
+    <div class="phr">
+      <div><b>Pai ... khrap/kha</b>Ke ... (cowok: khrap, cewek: kha)</div>
+      <div><b>Pert meter dai mai?</b>Bisa pakai argo?</div>
+      <div><b>Tao rai?</b>Berapa?</div>
+      <div><b>Lot noi dai mai?</b>Bisa kurang dikit?</div>
+      <div><b>Mai phet</b>Jangan pedas</div>
+      <div><b>Khop khun</b>Terima kasih</div>
+    </div>
+  </div></section>
+
+<style>
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.big{border-radius:20px;padding:12px 14px}
+.big small{display:block;font-size:13px;color:var(--mute)}
+.big b{display:block;font-size:26px;line-height:1.1}
+.big span{font-size:14px}
+.form{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:14px}
+.form label{font-size:13px;color:var(--mute);display:grid;gap:2px}
+.form input,.form select{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);font-size:16px;min-height:44px;width:100%}
+.form .full{grid-column:1/-1}
+.btn{border:0;border-radius:14px;min-height:46px;font-weight:900;background:var(--deep);color:#fff;font-size:16px}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--rose)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;min-height:44px;font-weight:800}
+.seg button.on{background:var(--rose);border-color:var(--rose)}
+.bars{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:12px 14px;margin-bottom:14px}
+.bars h3{margin:0 0 8px;font-size:17px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.track{height:12px;background:var(--sand);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px}
+.exp{display:grid;gap:8px}
+.eitem{display:grid;grid-template-columns:40px minmax(0,1fr) auto 36px;gap:8px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px}
+.eitem .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px}
+.eitem small{color:var(--mute);display:block;font-size:12px}
+.eitem .amt{text-align:right;font-weight:800}
+.eitem .amt small{font-weight:600}
+.del{border:0;background:none;font-size:17px;width:36px;height:36px}
+.budget{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-4px 0 10px;font-size:14px}
+.budget input{width:9em;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);font-size:16px}
+.pbar{height:14px;background:var(--sand);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--deep));border-radius:99px;transition:width .4s}
+.wrap{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}
+@media (max-width:359px){.form,.sum,.phr{grid-template-columns:minmax(0,1fr)}.form label{grid-column:1/-1}.big b{font-size:22px}.row{grid-template-columns:6em minmax(0,1fr) auto}}
+@media (min-width:700px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}.fares{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.empty{text-align:center;color:var(--mute);padding:18px;font-size:15px}
+</style>
+  <section id="expView" class="view"><div class="wrap">
+    <h2>Dompet kita</h2>
+    <p class="sub">Tersimpan di HP ini saja. Kurs: 1 THB = Rp <input id="rate" type="number" inputmode="decimal" value="541" style="width:5.5em;border:1.5px solid var(--line);border-radius:10px;padding:2px 8px;background:var(--card)"></p>
+    <div class="sum">
+      <div class="big" style="background:var(--rose)"><small>Total keluar</small><b id="totT">฿0</b><span id="totI">Rp0</span></div>
+      <div class="big" style="background:var(--sand)"><small>Rata-rata / hari</small><b id="avgT">฿0</b><span id="avgI">Rp0</span></div>
+    </div>
+    <div class="budget">Budget total: <input id="budget" type="number" inputmode="numeric" placeholder="mis. 15000"> THB <span id="budTxt" style="color:var(--mute)"></span></div>
+    <div class="pbar"><i id="budBar" style="width:0"></i></div>
+    <form class="form" id="eform">
+      <label class="full">Jumlah<input id="amt" type="number" inputmode="decimal" step="any" placeholder="0" required></label>
+      <div class="full seg" id="curSeg"><button type="button" data-c="THB" class="on">฿ Baht</button><button type="button" data-c="IDR">Rp Rupiah</button></div>
+      <label>Kategori<select id="cat"></select></label>
+      <label>Hari<select id="day"></select></label>
+      <label class="full">Catatan<input id="note" type="text" placeholder="mis. mango sticky rice"></label>
+      <button class="btn full" type="submit">+ Catat pengeluaran</button>
+    </form>
+    <div class="bars"><h3>Per kategori</h3><div id="byCat"></div></div>
+    <div class="bars"><h3>Per hari</h3><div id="byDay"></div></div>
+    <h3 style="margin:4px 0 8px">Riwayat</h3>
+    <div class="exp" id="elist"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn alt" id="copyCsv" style="flex:1"><i data-i="copy"></i> Salin sebagai tabel</button><button class="btn alt" id="dlCsv" style="flex:1"><i data-i="download"></i> Unduh CSV</button></div>
+  </div></section>
+
+<style>
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(120,60,80,.16);padding:8px 16px 24px;transform:translateY(105%);transition:transform .25s;z-index:10;border-top:1.5px solid var(--rose)}
+.sheet.on{transform:none}
+@media (orientation:landscape) and (max-height:520px){.sheet{max-height:92%;left:auto;width:min(460px,60%);right:8px}}
+@media (max-width:359px){.sheet h2{font-size:21px}.acts a,.acts button{min-width:100%}}
+.grab{width:46px;height:5px;border-radius:9px;background:var(--rose);margin:0 auto 8px;box-sizing:content-box;padding:10px 40%;background-clip:content-box;touch-action:none;cursor:grab}
+.sheet h2{margin:0;font-size:25px;line-height:1.1;font-weight:900}
+.th{display:inline-block;margin:6px 0 4px;background:var(--rose);font-weight:800;border-radius:10px;padding:2px 10px;font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.meta span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px}
+.sheet p{margin:6px 0}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1.5px dashed var(--line);padding:8px 0}
+.opt .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--sand)}
+.opt small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.opt .pr{font-weight:800;text-align:right;font-size:14px}
+.close{position:sticky;top:0;float:right;border:0;background:var(--sand);border-radius:50%;width:40px;height:40px;font-size:17px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.acts a,.acts button{flex:1;min-width:9em;text-align:center;text-decoration:none;border-radius:14px;min-height:46px;display:flex;gap:6px;align-items:center;justify-content:center;font-weight:900;border:0;background:var(--deep);color:#fff;font-size:15px}
+.acts a,.acts button{white-space:nowrap;font-size:14.5px;padding:0 10px;min-width:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.acts .alt{background:var(--paper);color:var(--ink);border:1.5px solid var(--rose)}
+</style>
+  <div class="sheet" id="sheet"><button class="close" id="closeSheet" aria-label="Tutup"><i data-i="x"></i></button><div class="grab" id="grab"></div><div id="sheetBody"></div></div>
+</main>
+
+<style>
+nav{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1.5px solid var(--rose);padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left))}
+@media (orientation:landscape) and (max-height:520px){nav button{min-height:40px;grid-auto-flow:column;gap:6px}nav button span{font-size:17px}}
+@media (max-width:359px){nav button{font-size:11px}}
+@media (min-width:700px){nav{max-width:720px;width:100%;margin:0 auto;border:1.5px solid var(--rose);border-bottom:0;border-radius:18px 18px 0 0}}
+nav button{border:0;background:none;border-radius:14px;min-height:52px;font-size:12.5px;font-weight:800;color:var(--mute);display:grid;place-items:center;line-height:1.1}
+nav button span{font-size:22px;display:grid;place-items:center;width:52px;height:28px;border-radius:99px;transition:background .25s}
+nav button.on span{background:var(--rose)}
+nav button.on{color:var(--deep)}
+</style>
+<nav id="nav">
+  <button data-v="mapView" class="on"><span><i data-i="map"></i></span>Peta</button>
+  <button data-v="listView"><span><i data-i="sparkle"></i></span>Tempat</button>
+  <button data-v="transView"><span><i data-i="train"></i></span>Transport</button>
+  <button data-v="expView"><span><i data-i="wallet"></i></span>Pengeluaran</button>
+</nav>
+
+<script>
+{
+const ICONS={home:'M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5',locate:'M12 8a4 4 0 110 8 4 4 0 010-8zM12 2v3M12 19v3M2 12h3M19 12h3',train:'M7 3h10a3 3 0 013 3v8a3 3 0 01-3 3H7a3 3 0 01-3-3V6a3 3 0 013-3zM4 10h16M8 13.5h.01M16 13.5h.01M8 21l1.5-4M16 21l-1.5-4',plus:'M12 5v14M5 12h14',minus:'M5 12h14',x:'M6 6l12 12M18 6L6 18',map:'M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 3.5v14M15 6.5v14',sparkle:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z',wallet:'M4 7h15a1 1 0 011 1v11a1 1 0 01-1 1H5a1 1 0 01-1-1V6a2 2 0 012-2h11v3M16 13.5h.01',bowl:'M3 11h18a9 9 0 01-18 0zM8 7c0-1.2 1-1.8 1-3M12 7c0-1.2 1-1.8 1-3M16 7c0-1.2 1-1.8 1-3',stall:'M4 4h16l1 5H3zM3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M5 12v8h14v-8M10 20v-4h4v4',bag:'M5 8h14l-1.2 12H6.2zM9 8V7a3 3 0 016 0v1',temple:'M12 2v3M9 8l3-3 3 3M6 12l6-4 6 4M5 12h14M7 12v8M17 12v8M12 15v5M4 20h16',city:'M4 20V9l5-3v14M9 20V4l6 3v13M15 20v-9l5 2v7M3 20h18',tree:'M12 3a5 5 0 00-4.5 7.2A4 4 0 0010 17h4a4 4 0 002.5-6.8A5 5 0 0012 3zM12 12v9',shield:'M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6zM12 8v5M12 16h.01',moon:'M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z',car:'M5 16v-4l2-5h10l2 5v4zM5 12h14M6.5 16v3M17.5 16v3M8 14h.01M16 14h.01',tuktuk:'M3 16V9h10l4 3h4v4zM3 9l2-4h8v4M6 16a2 2 0 104 0M15 16a2 2 0 104 0',walk:'M13 3.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM10 21l1.5-5.5L14 18v3M7.5 12l2.5-3.5 3 1 2 3 2.5.5M11.5 15.5l1-6.5',phone:'M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2',boat:'M3 15h18l-2.5 5h-13zM6 15V9h9l3 6M10 9V5',ticket:'M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4zM10 6v12',clock:'M12 3a9 9 0 110 18 9 9 0 010-18zM12 7v5l3 2',bulb:'M9 18h6M10 21h4M12 3a6 6 0 00-3.8 10.6c.6.6.8 1.4.8 2.4h6c0-1 .2-1.8.8-2.4A6 6 0 0012 3z',copy:'M9 9h10v11H9zM5 15V4h10',compass:'M12 3a9 9 0 110 18 9 9 0 010-18zM15.5 8.5l-2 5-5 2 2-5z',play:'M8 5l11 7-11 7z',pause:'M7 5h3v14H7zM14 5h3v14h-3z',replay:'M4 12a8 8 0 108-8 8.2 8.2 0 00-6 2.6M4 4v4.6h4.6',arrow:'M5 12h14M13 6l6 6-6 6',check:'M5 12.5l4.5 4.5L19 7.5',flag:'M5 21V4M5 4h12l-2.5 4L17 12H5',plane:'M2.5 12.5l7.5 1.5 4 7h2l-1.5-7 5 .5c1.5 0 2-1.5 0-2l-5-.5L16 5h-2l-4 6.5-6.5-1z',bed:'M3 19V6M3 14h18v5M21 14v-2a3 3 0 00-3-3h-7v5M7 10a1.5 1.5 0 110 3 1.5 1.5 0 010-3z',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',download:'M12 4v11M7 10l5 5 5-5M5 20h14',receipt:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',sos:'M12 4l9 16H3zM12 10v4M12 17h.01',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',pin:'M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12zM12 6.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z'};
+const EMAP={'🚆':'train','🚈':'train','🚇':'train','🚝':'train','🚶':'walk','🚤':'boat','⛵':'boat','⛴️':'boat','🚕':'car','🚗':'car','📱':'phone','🛺':'tuktuk'};
+const ic=(n,c)=>`<svg class="si${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[EMAP[n]||n]||ICONS.pin}"/></svg>`;
+const icp=n=>`<path d="${ICONS[EMAP[n]||n]||ICONS.pin}"/>`;
+const hydrate=root=>(root||document).querySelectorAll('i[data-i]').forEach(e=>{e.outerHTML=ic(e.dataset.i)});
+hydrate();
+const GEO={"bkk":"M1516 2232 1518 2266 1507 2361 1470 2387 1478 2422 1459 2464 1474 2563 1500 2597 1502 2622 1454 2639 1440 2677 1355 2693 1352 2714 1322 2746 1236 2705 1231 2680 1206 2666 1206 2644 1193 2647 1179 2675 1180 2693 1156 2706 1136 2679 1131 2649 1134 2634 1052 2623 1036 2649 1033 2666 996 2756 983 2989 995 3075 1048 3343 1073 3451 753 3420 739 3354 725 3317 724 3227 731 3179 728 3113 745 3107 746 3099 789 3082 810 3058 811 3035 786 2998 782 2966 680 2991 639 2963 618 2881 587 2834 589 2818 579 2797 581 2759 574 2738 536 2699 540 2594 535 2544 526 2515 490 2514 488 2488 458 2453 453 2423 374 2397 373 2390 315 2381 304 2363 305 2280 268 2276 267 2271 280 2230 261 2151 230 2094 217 2037 209 1975 209 1963 242 1922 254 1851 242 1781 247 1772 240 1743 241 1713 237 1702 242 1693 234 1592 227 1590 224 1556 213 1549 209 1510 198 1507 209 1438 210 1334 202 1254 190 1231 738 1248 1117 1280 1153 1298 1126 1334 1129 1339 1320 1272 1463 1166 1409 1148 1404 1140 1408 1122 1405 1111 1419 1095 1427 1095 1428 1090 1451 1084 1655 910 1691 761 1696 717 1767 437 1821 201 1881 178 2096 262 2087 182 2196 224 2212 304 2312 321 2311 336 2653 347 2653 360 2638 399 2635 437 3040 439 3352 358 3668 307 4164 242 4164 308 4121 698 4121 821 4111 920 4167 936 4156 945 4129 990 4338 1157 4288 1226 4129 1353 3779 1957 3611 1920 3317 1845 3046 1846 2786 1835 2801 1940 2798 1990 2796 1996 2788 1994 2784 2024 2756 2099 2746 2150 2713 2220 2703 2277 2673 2302 2674 2260 2493 2190 2494 2182 2418 2154 2398 2192 2365 2297 2151 2243 1985 2210 1899 2182 1963 2083 1968 2056 1958 2024 1929 1985 1900 1966 1847 1941 1734 1919 1708 1947 1705 1963 1718 2051 1709 2103 1699 2129 1675 2159 1613 2175 1552 2146 1505 2102 1475 2153 1474 2173 1475 2180 1516 2232Z","prov":[{"n":"SAMUT SAKHON","d":"M-668 2113 -608 2060 -518 2091 -498 2157 -405 2106 -388 2140 -290 2109 -272 2066 -207 2079 -155 2039 -151 2010 -94 1997 -101 1883 -52 1836 -13 1863 31 1830 100 1803 105 1832 154 1843 247 1806 254 1851 248 1899 242 1922 209 1963 209 1975 230 2094 261 2151 280 2230 267 2271 268 2276 305 2280 304 2363 315 2381 373 2390 374 2397 453 2423 458 2453 488 2488 490 2514 526 2515 540 2594 536 2699 574 2738 581 2759 579 2797 589 2818 587 2834 618 2881 639 2963 680 2991 782 2966 786 2998 812 3036 810 3058 789 3082 746 3099 745 3107 728 3113 731 3179 724 3227 725 3317 753 3420 292 3473 123 3443 -42 3360 -204 3483 -549 3606 -680 3641 -680 2099 -668 2113Z","c":[-59,2724]},{"n":"NAKHON PATHOM","d":"M-244 -559 -224 -452 -162 -292 -191 -339 -251 -166 -226 -151 -257 -127 -168 -7 -13 120 -175 316 -243 413 -171 461 202 1254 210 1334 209 1438 198 1507 209 1510 213 1549 224 1556 227 1590 234 1592 247 1806 154 1843 105 1832 100 1803 31 1830 -13 1863 -52 1836 -101 1883 -94 1997 -151 2010 -155 2039 -207 2079 -272 2066 -290 2109 -388 2140 -405 2106 -498 2157 -518 2091 -608 2060 -668 2113 -680 2099 -680 -560 -244 -559Z","c":[-324,894]},{"n":"NONTHABURI","d":"M1134 1338 1126 1334 1153 1298 1117 1280 738 1248 190 1231 -171 461 -243 413 -175 316 -13 120 -168 -7 -257 -127 -226 -151 -251 -166 -191 -339 -162 -292 -224 -452 -242 -560 222 -560 217 -535 385 -138 441 -77 581 -53 550 -101 917 -5 1045 92 1082 59 1120 61 1285 244 1368 302 1427 252 1523 255 1595 231 1633 169 1747 210 1821 201 1696 717 1691 761 1655 910 1451 1084 1428 1090 1405 1111 1409 1148 1463 1166 1320 1272 1134 1338Z","c":[778,385]},{"n":"PATHUM THANI","d":"M2635 437 2638 399 2653 347 2311 336 2312 321 2212 304 2196 224 2087 182 2096 262 1881 178 1821 201 1747 210 1633 169 1595 231 1523 255 1427 252 1368 302 1285 244 1120 61 1082 59 1045 92 917 -5 550 -101 581 -53 441 -77 385 -138 217 -535 222 -560 4176 -560 4171 133 4164 242 3668 307 3352 358 3040 439 2635 437Z","c":[2429,-65]},{"n":"SAMUT PRAKAN","d":"M1894 3213 1755 3316 1370 3355 1296 3395 1126 3416 1073 3451 995 3075 983 2989 996 2756 1036 2649 1052 2623 1134 2634 1136 2679 1156 2706 1180 2693 1179 2675 1193 2647 1206 2644 1206 2666 1231 2680 1236 2705 1322 2746 1352 2714 1355 2693 1440 2677 1454 2639 1502 2622 1500 2597 1474 2563 1459 2464 1478 2422 1470 2387 1507 2361 1517 2238 1516 2228 1475 2180 1475 2153 1505 2102 1552 2146 1613 2175 1675 2159 1699 2129 1709 2103 1718 2045 1705 1963 1708 1947 1734 1919 1847 1941 1900 1966 1929 1985 1958 2024 1968 2056 1963 2083 1899 2182 1985 2210 2151 2243 2365 2297 2398 2192 2418 2154 2494 2182 2493 2190 2674 2260 2673 2302 2703 2277 2713 2220 2746 2150 2788 1994 2796 1996 2801 1940 2786 1835 3046 1846 3317 1845 3779 1957 3997 2053 4457 2220 4448 2242 4444 2313 4506 2346 4487 2427 4238 2704 4127 2718 4127 2792 4181 2861 4105 2977 4013 2908 3939 3040 3892 3195 3888 3426 3752 3471 3725 3513 3266 3418 2828 3354 2256 3210 2162 3126 2125 3174 1975 3059 1894 3213Z","c":[2853,2674]},{"n":"CHACHOENGSAO","d":"M5106 3326 5006 3458 5024 3508 4910 3548 4853 3618 4799 3644 4734 3598 4646 3614 4557 3524 4450 3602 4283 3620 3725 3513 3752 3471 3888 3426 3892 3195 3939 3040 4013 2908 4105 2977 4181 2861 4127 2792 4127 2718 4238 2704 4487 2427 4506 2346 4444 2313 4448 2242 4457 2220 3997 2053 3867 2000 3778 1956 4129 1353 4288 1226 4338 1157 4129 990 4167 936 4111 920 4121 821 4121 698 4164 308 4171 133 4482 90 4709 67 4911 63 5064 25 5440 41 5440 2958 5392 2985 5357 2967 5328 2992 5225 2959 5139 2993 5075 2943 5039 3001 5057 2980 5143 3035 5148 3083 5239 3144 5238 3235 5207 3277 5096 3306 5106 3326Z","c":[4647,1825]}],"khet":[{"n":"Sai Mai","d":"M2667 573 2666 653 2613 741 2592 702 2457 708 2401 656 2398 680 2313 653 2197 679 2104 646 2099 589 2198 417 2212 304 2312 321 2311 336 2653 347 2653 360 2638 399 2635 437 2608 479 2667 573Z","c":[2386,526],"a":43},{"n":"Khan Na Yao","d":"M2609 923 2697 1152 2754 1277 2551 1392 2540 1285 2467 1188 2459 1043 2429 1011 2370 1023 2378 936 2439 926 2470 868 2552 864 2522 891 2609 923Z","c":[2569,1098],"a":25},{"n":"Bang Khae","d":"M868 2047 627 2178 578 2161 525 1956 358 1595 720 1614 771 1625 801 1742 849 1735 868 2047Z","c":[683,1915],"a":47},{"n":"Lak Si","d":"M1959 704 1947 847 1791 874 1653 912 1691 761 1696 717 1762 459 1955 564 1923 625 2004 646 1959 704Z","c":[1840,684],"a":23},{"n":"Thawi Watthana","d":"M723 1549 720 1614 358 1595 403 1694 241 1712 234 1592 227 1590 224 1556 213 1549 209 1510 198 1507 209 1438 210 1334 202 1254 190 1231 753 1249 723 1549Z","c":[468,1474],"a":52},{"n":"Thung Khru","d":"M1470 2387 1478 2422 1459 2464 1463 2504 1470 2522 1476 2568 1500 2597 1502 2622 1454 2639 1440 2677 1355 2693 1352 2714 1322 2746 1236 2705 1231 2680 1206 2666 1208 2649 1204 2643 1235 2552 1170 2490 1188 2413 1158 2247 1196 2225 1301 2264 1312 2237 1339 2247 1354 2280 1378 2242 1440 2264 1516 2232 1518 2266 1507 2361 1470 2387Z","c":[1316,2486],"a":33},{"n":"Khlong Sam Wa","d":"M2922 1043 2872 1044 2857 1004 2857 1047 2819 1047 2825 1107 2697 1152 2609 923 2522 891 2552 864 2586 849 2613 741 2666 653 2667 573 2608 479 2635 437 3040 439 3349 359 3351 602 3371 629 3320 698 3396 914 3055 1106 3014 1012 2921 1004 2922 1043Z","c":[2977,795],"a":115},{"n":"Bang Na","d":"M2216 2112 2314 2115 2348 2173 2404 2176 2365 2297 2151 2243 1985 2210 1899 2182 1964 2079 2042 2100 2205 2068 2216 2112Z","c":[2157,2187],"a":16},{"n":"Saphan Sung","d":"M2777 1737 2442 1693 2491 1632 2577 1597 2514 1566 2480 1433 2754 1277 2831 1413 2765 1562 2786 1565 2777 1737Z","c":[2645,1498],"a":28},{"n":"Wang Thonglang","d":"M2079 1294 2122 1296 2140 1262 2201 1259 2216 1343 2237 1339 2247 1518 2144 1532 2067 1603 2004 1512 1961 1241 2057 1258 2079 1294Z","c":[2116,1428],"a":18},{"n":"Bang Bon","d":"M526 2515 490 2514 488 2488 458 2453 453 2423 374 2397 373 2390 315 2381 304 2363 306 2287 302 2277 578 2161 627 2178 868 2047 936 2004 998 2082 526 2515Z","c":[629,2228],"a":34},{"n":"Bangkok Noi","d":"M1280 1622 1159 1658 1102 1649 1044 1499 1067 1426 1138 1402 1129 1351 1146 1346 1238 1447 1299 1526 1288 1540 1280 1622Z","c":[1169,1513],"a":13},{"n":"Bang Khun Thian","d":"M1158 2247 1188 2413 1170 2490 1235 2552 1204 2643 1193 2647 1179 2675 1180 2693 1156 2706 1136 2679 1131 2649 1134 2634 1052 2623 1036 2649 1033 2666 996 2756 983 2989 995 3075 1048 3343 1073 3451 753 3420 739 3354 725 3317 724 3227 731 3179 728 3113 745 3107 746 3099 789 3082 810 3058 812 3038 786 2998 782 2966 680 2991 639 2963 618 2881 587 2834 589 2818 579 2797 581 2759 574 2738 536 2699 540 2594 535 2544 526 2515 998 2082 1010 2088 1011 2133 1031 2132 1024 2231 1120 2270 1158 2247Z","c":[789,2767],"a":127},{"n":"Sathon","d":"M1555 1919 1565 1946 1459 1926 1472 1901 1413 1876 1442 1824 1463 1830 1566 1807 1663 1776 1720 1801 1726 1844 1694 1825 1644 1886 1657 1911 1615 1910 1555 1919Z","c":[1544,1860],"a":7},{"n":"Bang Sue","d":"M1665 1135 1615 1276 1472 1257 1463 1166 1409 1148 1404 1140 1408 1122 1405 1113 1419 1095 1427 1095 1428 1090 1451 1084 1658 911 1613 1109 1665 1135Z","c":[1522,1094],"a":13},{"n":"Din Daeng","d":"M1869 1253 1857 1467 1800 1574 1716 1568 1654 1520 1687 1512 1776 1295 1869 1253Z","c":[1797,1399],"a":9},{"n":"Bueng Kum","d":"M2370 1023 2429 1011 2459 1043 2467 1188 2540 1285 2551 1392 2422 1466 2368 1367 2330 1352 2253 1126 2200 1139 2287 951 2378 936 2370 1023Z","c":[2397,1237],"a":24},{"n":"Rat Burana","d":"M1378 2242 1354 2280 1339 2247 1312 2237 1301 2264 1196 2225 1238 2207 1225 2175 1282 2104 1278 2063 1233 2029 1242 1998 1292 1995 1362 2052 1480 2084 1505 2102 1475 2153 1474 2173 1475 2180 1516 2232 1440 2264 1378 2242Z","c":[1376,2129],"a":13},{"n":"Bang Phlat","d":"M1299 1526 1238 1447 1146 1346 1129 1351 1130 1338 1320 1272 1463 1166 1472 1257 1399 1351 1376 1392 1352 1450 1325 1502 1299 1526Z","c":[1275,1348],"a":12},{"n":"Phasi Charoen","d":"M1056 1877 1060 1901 1039 1889 1019 1922 941 1893 913 1962 936 2004 868 2047 849 1735 801 1742 771 1625 900 1678 1102 1649 1112 1741 1167 1802 1150 1848 1107 1835 1089 1868 1056 1877Z","c":[979,1841],"a":19},{"n":"Nong Khaem","d":"M578 2161 302 2277 268 2276 268 2259 280 2240 280 2230 261 2151 230 2094 217 2037 209 1975 209 1963 242 1922 254 1851 242 1781 247 1773 240 1745 241 1712 403 1694 525 1956 578 2161Z","c":[371,1982],"a":36},{"n":"Taling Chan","d":"M900 1678 771 1625 720 1614 723 1549 753 1249 1117 1280 1153 1298 1126 1334 1138 1402 1067 1426 1044 1499 1102 1649 900 1678Z","c":[894,1462],"a":35},{"n":"Bang Kho Laem","d":"M1565 1946 1574 1967 1480 2084 1362 2052 1292 1995 1351 1924 1413 1876 1472 1901 1459 1926 1565 1946Z","c":[1433,1981],"a":8},{"n":"Prawet","d":"M2788 1994 2784 2024 2756 2099 2746 2150 2713 2220 2703 2277 2673 2302 2674 2260 2493 2190 2494 2182 2418 2154 2404 2176 2348 2173 2314 2115 2272 1955 2386 1939 2378 1758 2442 1693 2777 1737 2787 1855 2802 1955 2796 1996 2788 1994Z","c":[2535,1997],"a":54},{"n":"Chatuchak","d":"M1976 1013 1960 1239 1869 1253 1776 1295 1615 1276 1665 1135 1613 1109 1658 911 1791 874 1947 847 1971 953 1976 1013Z","c":[1798,1061],"a":33},{"n":"Watthana","d":"M2083 1853 2052 1876 2079 1914 2051 1927 1935 1820 1804 1724 1705 1661 1701 1622 1789 1625 1841 1635 2026 1673 2073 1696 2083 1853Z","c":[1962,1757],"a":13},{"n":"Ratchathewi","d":"M1639 1614 1532 1615 1489 1591 1548 1439 1716 1568 1800 1574 1789 1625 1639 1614Z","c":[1595,1540],"a":7},{"n":"Lat Phrao","d":"M2200 1139 2122 1296 2079 1294 2057 1258 1961 1241 1976 1013 1971 953 2169 920 2235 961 2287 951 2200 1139Z","c":[2100,1076],"a":20},{"n":"Chom Thong","d":"M1282 2104 1225 2175 1238 2207 1196 2225 1120 2270 1024 2231 1031 2132 1011 2133 1010 2088 998 2082 936 2004 913 1962 941 1893 1019 1922 1039 1889 1060 1901 1056 1877 1089 1868 1107 1835 1150 1848 1129 1894 1203 1899 1242 1998 1233 2029 1278 2063 1282 2104Z","c":[1113,2046],"a":23},{"n":"Don Mueang","d":"M2087 182 2196 224 2200 229 2212 304 2198 417 2099 589 2004 646 1923 625 1955 564 1762 459 1821 201 1881 178 2096 262 2087 182Z","c":[1987,404],"a":36},{"n":"Khlong Toei","d":"M1927 1983 1900 1966 1847 1941 1734 1919 1705 1661 1804 1724 1935 1820 2051 1927 1927 1983Z","c":[1836,1832],"a":13},{"n":"Suan Luang","d":"M2442 1693 2378 1758 2386 1939 2272 1955 2259 1927 2079 1914 2052 1876 2083 1853 2073 1696 2026 1673 2047 1623 2114 1654 2285 1610 2442 1693Z","c":[2228,1778],"a":24},{"n":"Bang Kapi","d":"M2442 1691 2285 1610 2114 1654 2047 1623 2144 1532 2247 1518 2237 1339 2216 1343 2201 1259 2140 1262 2200 1139 2253 1126 2330 1352 2368 1367 2422 1466 2480 1433 2514 1566 2577 1597 2491 1632 2442 1691Z","c":[2313,1400],"a":27},{"n":"Pathum Wan","d":"M1701 1622 1720 1801 1467 1694 1478 1588 1532 1615 1639 1614 1701 1622Z","c":[1598,1701],"a":8},{"n":"Bang Rak","d":"M1663 1776 1566 1807 1463 1830 1442 1824 1444 1756 1463 1737 1467 1694 1663 1776Z","c":[1541,1766],"a":4},{"n":"Bang Khen","d":"M2401 656 2457 708 2592 702 2613 741 2586 849 2552 864 2470 868 2439 926 2235 961 2169 920 1971 953 1947 847 1959 704 2004 646 2099 589 2104 646 2197 679 2313 653 2398 680 2401 656Z","c":[2276,794],"a":41},{"n":"Dusit","d":"M1489 1591 1478 1588 1472 1563 1386 1472 1352 1450 1376 1392 1399 1351 1472 1257 1615 1276 1489 1591Z","c":[1462,1415],"a":11},{"n":"Nong Chok","d":"M3860 1606 3817 1470 3689 1463 3655 1487 3619 1487 3500 1370 3358 1373 3366 1302 3452 1204 3410 1186 3409 1117 3440 1077 3457 886 3396 914 3320 698 3371 629 3351 602 3349 359 3668 307 4164 242 4164 308 4121 698 4121 821 4111 920 4167 936 4156 945 4129 990 4338 1157 4288 1226 4129 1353 3932 1695 3860 1606Z","c":[3796,968],"a":234},{"n":"Phra Nakhon","d":"M1359 1689 1316 1674 1305 1663 1280 1622 1288 1540 1325 1502 1352 1450 1386 1472 1424 1514 1399 1566 1382 1646 1359 1689Z","c":[1342,1575],"a":5},{"n":"Min Buri","d":"M3055 1106 3396 914 3457 886 3440 1077 3409 1117 3410 1186 3452 1204 3366 1302 3322 1257 3281 1268 3283 1387 3187 1384 3130 1427 3036 1417 3035 1442 2984 1444 2984 1418 2947 1437 2831 1413 2754 1277 2697 1152 2825 1107 2819 1047 2857 1047 2857 1004 2872 1044 2922 1043 2921 1004 3014 1012 3055 1106Z","c":[3057,1169],"a":61},{"n":"Huai Khwang","d":"M2047 1623 2026 1673 1789 1625 1800 1574 1857 1467 1869 1253 1960 1239 2004 1512 2067 1603 2047 1623Z","c":[1923,1399],"a":16},{"n":"Khlong San","d":"M1312 1815 1315 1771 1333 1716 1350 1687 1404 1701 1423 1712 1444 1756 1442 1824 1413 1876 1351 1924 1312 1815Z","c":[1378,1792],"a":6},{"n":"Thon Buri","d":"M1292 1995 1242 1998 1203 1899 1129 1894 1167 1802 1214 1800 1262 1767 1276 1708 1305 1663 1316 1674 1350 1687 1333 1716 1315 1771 1312 1813 1351 1924 1292 1995Z","c":[1237,1832],"a":9},{"n":"Bangkok Yai","d":"M1262 1767 1214 1800 1167 1802 1112 1741 1102 1649 1159 1658 1280 1622 1305 1663 1276 1708 1262 1767Z","c":[1191,1725],"a":6},{"n":"Samphanthawong","d":"M1444 1756 1423 1712 1404 1701 1359 1689 1387 1632 1467 1694 1463 1737 1444 1756Z","c":[1428,1697],"a":1},{"n":"Phaya Thai","d":"M1687 1512 1654 1520 1548 1439 1615 1276 1776 1295 1687 1512Z","c":[1662,1367],"a":9},{"n":"Lat Krabang","d":"M3619 1487 3655 1487 3689 1463 3817 1470 3860 1606 3932 1695 3779 1957 3611 1920 3317 1845 3046 1846 2786 1835 2777 1745 2786 1565 2765 1562 2831 1413 2947 1437 2984 1418 2984 1444 3035 1442 3036 1417 3130 1427 3187 1384 3283 1387 3281 1268 3322 1257 3366 1302 3358 1373 3500 1370 3619 1487Z","c":[3339,1650],"a":125},{"n":"Yan Nawa","d":"M1552 2146 1480 2084 1574 1967 1555 1919 1615 1910 1657 1911 1644 1886 1694 1825 1726 1844 1734 1919 1708 1947 1705 1963 1718 2051 1709 2103 1699 2129 1675 2159 1613 2175 1552 2146Z","c":[1628,2004],"a":12},{"n":"Pom Prap Sattru Phai","d":"M1467 1694 1387 1632 1399 1566 1424 1514 1472 1563 1478 1588 1467 1694Z","c":[1435,1602],"a":2},{"n":"Phra Khanong","d":"M2272 1955 2314 2115 2216 2112 2205 2068 2042 2100 1964 2079 1968 2056 1958 2025 1927 1983 2079 1914 2259 1927 2272 1955Z","c":[2114,2004],"a":14}],"L0":100.3,"T0":13.98,"W":4760,"H":3710};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let RATE=541;
+
+const CATS={
+  hotel:{n:'Base',e:'home',c:'#c8708a'},
+  makan:{n:'Tempat makan',e:'bowl',c:'#e48a9e'},
+  pasar:{n:'Pasar & pasar malam',e:'stall',c:'#e0a07a'},
+  mall:{n:'Mall',e:'bag',c:'#8fb9a8'},
+  temple:{n:'Kuil & budaya',e:'temple',c:'#c9a26b'},
+  view:{n:'View & atraksi',e:'city',c:'#8ea8c9'},
+  park:{n:'Taman',e:'tree',c:'#9cbf8a'},
+  penting:{n:'Penting (uang, RS, KBRI)',e:'shield',c:'#b07fa8'}
+};
+const HOTEL={lat:13.7522,lng:100.5405};
+
+const P=[
+{id:'hotel',n:'Base: Pratunam',th:'ประตูน้ำ',cat:'hotel',lat:13.7522,lng:100.5405,d:'Titik awal semua rute & simulasi. Posisi di peta adalah area Pratunam; alamat persis cek di bukti booking.',fee:'—',hrs:'24–28 Des',tip:'Simpan alamat hotel dalam huruf Thai di galeri HP buat ditunjukkan ke sopir.',tr:[]},
+{id:'bkk',n:'Bandara Suvarnabhumi (BKK)',th:'สนามบินสุวรรณภูมิ',cat:'air',lat:13.6900,lng:100.7501,d:'Bandara internasional utama. Kalau mendarat di Don Mueang (DMK), ambil Grab/taksi ±45–60 menit.',fee:'—',hrs:'24 jam',tip:'Airport Rail Link ada di lantai B. Beroperasi ±06.00–24.00. Simulasi ini arah pulang (Pratunam → bandara).',tr:[
+ {m:'🚆',t:'Airport Rail Link Ratchaprarop ↔ Suvarnabhumi',s:'±26 menit, stasiun Ratchaprarop dekat Pratunam',c:'±40–45 ฿/org'},
+ {m:'🚕',t:'Taksi argo',s:'Argo + 50 ฿ biaya bandara (dari bandara) + tol',c:'±350–400 ฿/mobil'},
+ {m:'📱',t:'Grab',s:'Harga pasti di aplikasi',c:'±400–550 ฿/mobil'}]},
+{id:'gp',n:'Grand Palace & Wat Phra Kaew',th:'พระบรมมหาราชวัง',cat:'temple',lat:13.7500,lng:100.4913,d:'Ikon Bangkok paling wajib: istana kerajaan + Kuil Buddha Zamrud.',fee:'500 ฿',hrs:'08.30–15.30 (loket)',tip:'Wajib celana panjang/rok panjang & bahu tertutup. Abaikan orang yang bilang "palace tutup hari ini", itu modus penipuan.',tr:[
+ {m:'🚆',t:'ARL → Makkasan, MRT Phetchaburi → Sanam Chai',s:'Keluar Sanam Chai, jalan ±10 menit',c:'±60 ฿/org'}]},
+{id:'wp',n:'Wat Pho (Buddha Tidur)',th:'วัดโพธิ์',cat:'temple',lat:13.7465,lng:100.4930,d:'Buddha berbaring emas sepanjang 46 m, tempat lahirnya pijat Thai.',fee:'300 ฿',hrs:'08.00–18.30',tip:'Gabung satu hari dengan Grand Palace (jalan 10 menit) dan Wat Arun (nyebrang perahu).',tr:[
+ {m:'🚆',t:'ARL → Makkasan, MRT → Sanam Chai',s:'Exit 1, jalan ±5 menit',c:'±60 ฿/org'}]},
+{id:'wa',n:'Wat Arun (Temple of Dawn)',th:'วัดอรุณ',cat:'temple',lat:13.7437,lng:100.4888,d:'Menara porselen di tepi sungai. Paling cantik saat sunset dilihat dari seberang.',fee:'200 ฿',hrs:'08.00–18.00',tip:'Sewa baju Thai di depan kuil buat foto berdua.',tr:[
+ {m:'⛴️',t:'MRT Sanam Chai → Dermaga Tha Tien → perahu nyebrang',s:'Penyeberangan cuma beberapa menit',c:'±60 ฿ + ongkos nyebrang'}]},
+{id:'gm',n:'Golden Mount (Wat Saket)',th:'ภูเขาทอง วัดสระเกศ',cat:'temple',lat:13.7539,lng:100.5081,d:'Bukit dengan stupa emas, ±300-an anak tangga, view 360° kota tua.',fee:'100 ฿',hrs:'07.00–19.00',tip:'Datang 1 jam sebelum sunset. Ada kafe kecil di tengah tanjakan.',tr:[
+ {m:'🚤',t:'Perahu kanal Saen Saep dari Dermaga Pratunam',s:'Turun Phan Fa Leelard (ujung), jalan 5 menit',c:'bayar ke kondektur, murah'}]},
+{id:'wt',n:'Wat Traimit (Buddha Emas)',th:'วัดไตรมิตร',cat:'temple',lat:13.7378,lng:100.5135,d:'Patung Buddha emas murni 5,5 ton, pas digabung sama Yaowarat.',fee:'40 ฿',hrs:'08.00–17.00',tip:'Mampir sebelum Yaowarat ramai malam.',tr:[
+ {m:'🚆',t:'ARL → Makkasan, MRT → Hua Lamphong',s:'Jalan ±5 menit',c:'±55 ฿/org'}]},
+{id:'wpn',n:'Wat Paknam (Buddha Raksasa)',th:'วัดปากน้ำภาษีเจริญ',cat:'temple',lat:13.7215,lng:100.4710,d:'Viral karena patung Buddha raksasa dan stupa berlangit-langit kaca hijau.',fee:'Gratis (donasi)',hrs:'±08.00–18.00',tip:'Naik ke lantai paling atas stupa untuk foto langit-langit hijau.',tr:[
+ {m:'🚆',t:'ARL → Makkasan, MRT Biru → Bang Phai',s:'Jalan ±10 menit',c:'±60 ฿/org'}]},
+{id:'yw',n:'Yaowarat (Chinatown)',th:'เยาวราช',cat:'food',lat:13.7400,lng:100.5095,d:'Surga street food malam: seafood bakar, mie, dim sum, mango sticky rice, lampu neon ikonik.',fee:'Gratis (bayar makan)',hrs:'Paling hidup 18.00–24.00',tip:'Bawa uang kecil (20/50/100 ฿). Senin banyak lapak libur.',tr:[
+ {m:'🚆',t:'ARL → Makkasan, MRT → Wat Mangkon',s:'Keluar langsung di jalan Yaowarat',c:'±55 ฿/org'}]},
+{id:'tn',n:'Talat Noi (street art)',th:'ตลาดน้อย',cat:'food',lat:13.7330,lng:100.5135,d:'Gang tua penuh mural & kafe estetik, dekat Yaowarat.',fee:'Gratis',hrs:'Siang–sore',tip:'Jelajahi sore, lanjut makan malam di Yaowarat.',tr:[
+ {m:'🚆',t:'ARL → Makkasan, MRT → Hua Lamphong',s:'Jalan ±10 menit',c:'±55 ฿/org'}]},
+{id:'bt',n:'Jalan Banthat Thong',th:'ถนนบรรทัดทอง',cat:'food',lat:13.7395,lng:100.5200,d:'Jalan kuliner hits anak muda dekat Chula: tumpukan leng saeb, jok, roti bakar viral.',fee:'Gratis (bayar makan)',hrs:'Sore–tengah malam',tip:'Antrian toko viral bisa panjang setelah 19.00.',tr:[
+ {m:'🚆',t:'BTS Ratchathewi → Siam → National Stadium',s:'Jalan ±10 menit',c:'±30–45 ฿/org'}]},
+{id:'jf',n:'Jodd Fairs Ratchada',th:'จ๊อดแฟร์ รัชดา',cat:'food',lat:13.7605,lng:100.5675,d:'Pasar malam paling viral: leng saeb, seafood, minuman warna-warni. Lokasi Rama 9 lama sudah tutup, sekarang di Ratchada dekat Big C.',fee:'Gratis',hrs:'17.00–01.00',tip:'Bilang ke sopir "Jodd Fairs Ratchada, Big C". Ramai banget jam 19–21.',tr:[
+ {m:'🚆',t:'ARL → Makkasan, MRT → Phra Ram 9',s:'1 stasiun MRT, jalan ±5–10 menit',c:'±40 ฿/org'}]},
+{id:'cj',n:'Chatuchak Weekend Market',th:'ตลาดนัดจตุจักร',cat:'shop',lat:13.7999,lng:100.5502,d:'Pasar akhir pekan raksasa, ribuan lapak. Cocok buat oleh-oleh & baju.',fee:'Gratis',hrs:'Sabtu–Minggu (26–27 Des) ±09.00–18.00',tip:'Datang pagi sebelum panas. Coba es kelapa di dalam.',tr:[
+ {m:'🚆',t:'BTS Ratchathewi → Mo Chit',s:'Exit 1, ikuti arus orang',c:'±45 ฿/org'}]},
+{id:'pl',n:'Platinum Fashion Mall',th:'แพลทินัม ประตูน้ำ',cat:'shop',lat:13.7502,lng:100.5400,d:'Mall grosir baju murah, tetangga base kalian.',fee:'Gratis',hrs:'±09.00–20.00',tip:'Beli 3 biasanya dapat harga grosir.',tr:[{m:'🚶',t:'Jalan kaki',s:'±3–5 menit',c:'Gratis'}]},
+{id:'cw',n:'CentralWorld',th:'เซ็นทรัลเวิลด์',cat:'shop',lat:13.7466,lng:100.5393,d:'Mall raksasa; akhir Desember biasanya penuh dekorasi Natal & tahun baru di plaza depan.',fee:'Gratis',hrs:'10.00–22.00',tip:'Foto malam di plaza depan, lampunya cantik.',tr:[{m:'🚶',t:'Jalan kaki / skywalk',s:'±10 menit',c:'Gratis'}]},
+{id:'sp',n:'Siam Paragon & Siam Square',th:'สยามพารากอน',cat:'shop',lat:13.7462,lng:100.5347,d:'Pusat belanja Siam: mall mewah, food hall, Siam Square untuk jajan kekinian.',fee:'Gratis',hrs:'10.00–22.00',tip:'Food hall lantai G Paragon enak buat makan siang adem.',tr:[{m:'🚆',t:'BTS Ratchathewi → Siam',s:'1 stasiun, atau jalan skywalk ±15 menit',c:'±20 ฿/org'}]},
+{id:'t21',n:'Terminal 21 Asok',th:'เทอร์มินอล 21 อโศก',cat:'shop',lat:13.7378,lng:100.5603,d:'Mall bertema bandara, tiap lantai satu kota dunia. Food court Pier 21 terkenal murah.',fee:'Gratis',hrs:'10.00–22.00',tip:'Food court lantai 5 pakai kartu saldo, sisa bisa direfund.',tr:[{m:'🚆',t:'BTS Chit Lom → Asok',s:'Jalan ke Chit Lom ±10 menit',c:'±30 ฿/org'}]},
+{id:'ics',n:'ICONSIAM',th:'ไอคอนสยาม',cat:'shop',lat:13.7267,lng:100.5103,d:'Mall mewah tepi sungai dengan pasar terapung indoor SookSiam.',fee:'Gratis',hrs:'10.00–22.00',tip:'SookSiam di lantai G: jajanan Thailand dari berbagai daerah.',tr:[
+ {m:'🚆',t:'BTS → Krung Thon Buri, Gold Line → Charoen Nakhon',s:'Gold Line tarif flat',c:'±45 + 17 ฿/org'}]},
+{id:'as',n:'Asiatique The Riverfront',th:'เอเชียทีค',cat:'shop',lat:13.7046,lng:100.5032,d:'Pasar malam tepi sungai + bianglala besar. Seru buat jalan berdua malam hari.',fee:'Gratis (bianglala bayar)',hrs:'±16.00–24.00',tip:'Naik bianglala pas malam, view sungai & lampu kota.',tr:[{m:'⛵',t:'BTS Saphan Taksin + perahu shuttle dari Sathorn',s:'Antre di Dermaga Sathorn sore hari',c:'BTS ±45 ฿/org'}]},
+{id:'mk',n:'Mahanakhon SkyWalk',th:'มหานคร สกายวอล์ค',cat:'view',lat:13.7234,lng:100.5283,d:'Lantai kaca di lantai 78, gedung tertinggi Bangkok. Spot sunset paling viral.',fee:'±1.000 ฿ (harga resmi)',hrs:'10.00–19.00',tip:'Tiket online sering lebih murah; slot sunset lebih mahal.',tr:[{m:'🚆',t:'BTS Ratchathewi → Siam → Chong Nonsi',s:'Exit 3, langsung ke gedung',c:'±45 ฿/org'}]},
+{id:'by',n:'Baiyoke Tower II',th:'ใบหยก 2',cat:'view',lat:13.7545,lng:100.5403,d:'Menara tinggi tepat di Pratunam, ada dek observasi & buffet.',fee:'Cek loket',hrs:'Siang–malam',tip:'View kota paling dekat dari base.',tr:[{m:'🚶',t:'Jalan kaki',s:'±5 menit',c:'Gratis'}]},
+{id:'er',n:'Erawan Shrine',th:'ศาลพระพรหมเอราวัณ',cat:'temple',lat:13.7443,lng:100.5404,d:'Kuil kecil super ramai di perempatan Ratchaprasong, sering ada tarian Thai.',fee:'Gratis',hrs:'06.00–22.00',tip:'Satu jalur jalan kaki dengan CentralWorld.',tr:[{m:'🚶',t:'Jalan kaki',s:'±15 menit',c:'Gratis'}]},
+{id:'ks',n:'Khao San Road',th:'ถนนข้าวสาร',cat:'food',lat:13.7589,lng:100.4974,d:'Jalan backpacker legendaris, ramai musik, jajanan unik, pad thai murah.',fee:'Gratis',hrs:'Malam paling ramai',tip:'Enak digabung setelah Golden Mount.',tr:[]},
+{id:'lp',n:'Taman Lumpini',th:'สวนลุมพินี',cat:'park',lat:13.7314,lng:100.5414,d:'Paru-paru kota, viral karena biawak besar yang santai berkeliaran.',fee:'Gratis',hrs:'04.30–21.00',tip:'Sewa perahu bebek di danau, santai sore.',tr:[{m:'🚆',t:'BTS Ratchathewi → Siam → Sala Daeng',s:'Jalan ±3 menit',c:'±35 ฿/org'}]},
+{id:'bk',n:'Taman Benjakitti (skywalk hutan)',th:'สวนเบญจกิติ',cat:'park',lat:13.7290,lng:100.5590,d:'Taman hutan kota dengan jembatan skywalk melayang, estetik buat foto.',fee:'Gratis',hrs:'05.00–21.00',tip:'Bagus sore hari dengan latar gedung Sukhumvit.',tr:[{m:'🚆',t:'ARL → Makkasan, MRT → Queen Sirikit (QSNCC)',s:'Jalan ±5 menit',c:'±50 ฿/org'}]}
+];
+
+const WK=m=>[{m:'🚶',t:'Jalan kaki dari Pratunam',s:`±${m} menit`,c:'Gratis'}];
+const CANAL=[{m:'🚤',t:'Perahu kanal Saen Saep dari Dermaga Pratunam',s:'Turun Phan Fa Leelard (ujung), jalan ±5 menit',c:'bayar ke kondektur, murah'}];
+P.push(
+{id:'goang',n:'Go-Ang Pratunam Chicken Rice',th:'โกอ่างข้าวมันไก่ประตูน้ำ',cat:'makan',lat:13.7507,lng:100.5446,d:'Nasi ayam Hainan legendaris sejak 1960 di Pratunam, pernah dapat Michelin Bib Gourmand. Pelayannya berseragam pink.',fee:'Murah, cek menu',hrs:'±06.00–tengah malam (cek di lokasi)',tip:'Antre bisa panjang di jam makan. Datang di luar jam sibuk.',tr:WK(6)},
+{id:'jayfai',n:'Jay Fai (street food Michelin)',th:'เจ๊ไฝ ถนนมหาไชย',cat:'makan',lat:13.7527,lng:100.5045,d:'Street food berbintang Michelin, terkenal dengan omelet kepitingnya. Mahal untuk ukuran street food.',fee:'Mahal, cek menu',hrs:'Cek jadwal (antre panjang)',tip:'Satu jalan dengan Thipsamai dan dekat Golden Mount.',tr:CANAL},
+{id:'thip',n:'Thipsamai Pad Thai',th:'ทิพย์สมัย ผัดไทยประตูผี',cat:'makan',lat:13.7529,lng:100.5050,d:'Pad thai paling terkenal di Bangkok, berdiri sejak 1966.',fee:'Cek menu',hrs:'Sore–malam (cek di lokasi)',tip:'Coba pad thai yang dibungkus telur.',tr:CANAL},
+{id:'alsana',n:'Al-Sana Restaurant',th:'Al-Sana · ประตูน้ำ',cat:'makan',halal:true,lat:13.7539,lng:100.5398,d:'Restoran milik Muslim Pakistan dengan sertifikat halal terpajang. Menu India, Pakistan, Arab, Melayu & Thai. Dekat Baiyoke.',fee:'Cek menu',hrs:'Cek di lokasi',tip:'Posisi pin perkiraan (dekat Baiyoke). Cek di Google Maps saat online.',tr:WK(5)},
+{id:'farida',n:'Farida Fatornee (Thai halal)',th:'497/5 ถนนเพชรบุรี',cat:'makan',halal:true,lat:13.7515,lng:100.5335,d:'Rekomendasi warga lokal untuk masakan Thai halal di area Pratunam–Ratchathewi, 497/5 Phetchaburi Rd.',fee:'Cek menu',hrs:'Cek di lokasi',tip:'Bawa uang tunai. Posisi pin perkiraan.',tr:WK(12)},
+{id:'pm',n:'Pasar Pratunam',th:'ตลาดประตูน้ำ',cat:'pasar',lat:13.7512,lng:100.5414,d:'Pasar grosir baju legendaris di sekitar perempatan Pratunam.',fee:'Gratis',hrs:'Pagi–sore',tip:'Belanja pagi lebih leluasa dan belum terlalu panas.',tr:WK(3)},
+{id:'sr',n:'SuperRich (money changer)',th:'ซุปเปอร์ริช ราชดำริ',cat:'penting',lat:13.7480,lng:100.5398,d:'Money changer dengan kurs bagus. Kantor utamanya di gang Ratchadamri dekat Big C, seberang CentralWorld. Ada juga cabang di CentralWorld & Big C Ratchadamri.',fee:'—',hrs:'±09.00–18.00 (cabang mall ikut jam mall)',tip:'Bawa paspor. Antrean bisa panjang di jam ramai.',tr:WK(8)},
+{id:'bigc',n:'Big C Ratchadamri',th:'บิ๊กซี ราชดำริ',cat:'penting',lat:13.7478,lng:100.5410,d:'Hipermarket buat oleh-oleh (snack, minyak gosok, bumbu) & kebutuhan harian, seberang CentralWorld.',fee:'—',hrs:'Pagi–malam',tip:'Ada cabang SuperRich di lantai 2 dekat skywalk.',tr:WK(8)},
+{id:'kbri',n:'KBRI Bangkok',th:'สถานเอกอัครราชทูตอินโดนีเซีย',cat:'penting',lat:13.7508,lng:100.5365,d:'Kedutaan Besar RI di 600-602 Petchburi Road, Ratchathewi. Dekat banget dari Pratunam. Simpan untuk keadaan darurat (paspor hilang, dll).',fee:'—',hrs:'Hari kerja (cek situs resmi)',tip:'Telepon +66 2 252 3135 (cek ulang di situs resmi KBRI sebelum berangkat).',tr:WK(8)},
+{id:'bum',n:'RS Bumrungrad International',th:'โรงพยาบาลบำรุงราษฎร์',cat:'penting',lat:13.7466,lng:100.5527,d:'Rumah sakit internasional besar di Sukhumvit Soi 3, banyak staf berbahasa Inggris.',fee:'—',hrs:'IGD 24 jam',tip:'Darurat medis: 1669 · Polisi turis: 1155.',tr:[{m:'🚆',t:'BTS Chit Lom → Nana',s:'Jalan ke Chit Lom ±10 menit',c:'±25 ฿/org'}]}
+);
+const RECAT={bkk:'penting',yw:'makan',tn:'makan',bt:'makan',jf:'pasar',cj:'pasar',as:'pasar',ks:'pasar',pl:'mall',cw:'mall',sp:'mall',t21:'mall',ics:'mall'};
+P.forEach(p=>{if(RECAT[p.id])p.cat=RECAT[p.id]});
+
+// ===== helpers =====
+const hav=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.lng)*t,x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const r10=x=>Math.round(x/10)*10;
+const grabEst=km=>{const b=35+Math.max(0,km-1)*6.5;return[r10(Math.max(40,b*1.2)),r10(Math.max(60,b*1.7))]};
+function taxiOpts(p){
+  if(p.id==='hotel'||p.id==='bkk')return[];
+  const km=hav(HOTEL,p)*1.35;if(km<1.2)return[];
+  const base=35+Math.max(0,km-1)*6.5,mins=Math.round(km*4+8),g=grabEst(km);
+  return[
+   {m:'🚕',t:'Taksi argo',s:`±${km.toFixed(1)} km · ±${mins} menit (lebih kalau macet)`,c:`±${r10(base)}–${r10(base*1.35)} ฿/mobil`},
+   {m:'📱',t:'Grab / Bolt',s:'Harga pasti di aplikasi, jam sibuk bisa naik',c:`±${g[0]}–${g[1]} ฿/mobil`},
+   {m:'🛺',t:'Tuk-tuk',s:'Tawar dulu sebelum naik',c:`±${r10(Math.max(100,base*1.5))}–${r10(Math.max(200,base*2.5))} ฿`}];
+}
+const idr=t=>'Rp'+Math.round(t*RATE).toLocaleString('id-ID');
+function costIdr(c){const m=c.match(/(\d[\d.]*)(?:–(\d[\d.]*))?\s*฿/);if(!m)return'';const a=+m[1].replace(/\./g,''),b=m[2]?+m[2].replace(/\./g,''):0;return b?`${idr(a)}–${idr(b).slice(2)}`:idr(a)}
+
+// ===== projection & geo =====
+const svg=$('map');
+const K=7000,L0=GEO.L0,T0=GEO.T0,CL=Math.cos(13.75*Math.PI/180),W=GEO.W,H=GEO.H;
+const px=(lat,lng)=>[(lng-L0)*K*CL,(T0-lat)*K];
+const LINES={
+ bts:{c:'#7ccf6e',n:'BTS Sukhumvit',s:[['Mo Chit',13.8026,100.5538],['Saphan Khwai',13.7937,100.5498],['Ari',13.7797,100.5446],['Sanam Pao',13.7726,100.5420],['Victory Monument',13.7627,100.5371],['Phaya Thai',13.7569,100.5337],['Ratchathewi',13.7519,100.5316],['Siam',13.7455,100.5341],['Chit Lom',13.7441,100.5430],['Phloen Chit',13.7431,100.5491],['Nana',13.7405,100.5554],['Asok',13.7370,100.5603],['Phrom Phong',13.7305,100.5697],['Thong Lo',13.7243,100.5784],['Ekkamai',13.7194,100.5851],['Phra Khanong',13.7152,100.5916],['On Nut',13.7056,100.6011]]},
+ silom:{c:'#3e9a62',n:'BTS Silom',s:[['National Stadium',13.7466,100.5290],['Siam',13.7455,100.5341],['Ratchadamri',13.7395,100.5393],['Sala Daeng',13.7286,100.5343],['Chong Nonsi',13.7237,100.5294],['Surasak',13.7194,100.5216],['Saphan Taksin',13.7187,100.5145],['Krung Thon Buri',13.7210,100.5027],['Wongwian Yai',13.7212,100.4956]]},
+ gold:{c:'#d6b24a',n:'Gold Line',s:[['Krung Thon Buri',13.7210,100.5027],['Charoen Nakhon',13.7268,100.5087],['Khlong San',13.7310,100.5090]]},
+ mrt:{c:'#5b86d6',n:'MRT Biru',s:[['Bang Phai',13.7240,100.4725],['Tha Phra',13.7280,100.4740],['Itsaraphap',13.7380,100.4855],['Sanam Chai',13.7445,100.4945],['Sam Yot',13.7473,100.5016],['Wat Mangkon',13.7419,100.5100],['Hua Lamphong',13.7377,100.5170],['Sam Yan',13.7325,100.5295],['Si Lom',13.7295,100.5370],['Lumphini',13.7255,100.5455],['Khlong Toei',13.7225,100.5540],['QSNCC',13.7235,100.5600],['Sukhumvit',13.7379,100.5610],['Phetchaburi',13.7487,100.5635],['Phra Ram 9',13.7576,100.5650],['Thailand Cultural Centre',13.7660,100.5700],['Huai Khwang',13.7785,100.5740],['Sutthisan',13.7895,100.5740],['Ratchadaphisek',13.7990,100.5740],['Lat Phrao',13.8063,100.5730],['Phahon Yothin',13.8130,100.5610],['Chatuchak Park',13.8030,100.5537],['Kamphaeng Phet',13.7980,100.5480],['Bang Sue',13.8030,100.5390]]},
+ arl:{c:'#c9566a',n:'Airport Rail Link',s:[['Phaya Thai',13.7569,100.5348],['Ratchaprarop',13.7550,100.5427],['Makkasan',13.7509,100.5612],['Ramkhamhaeng',13.7430,100.6000],['Hua Mak',13.7380,100.6450],['Ban Thap Chang',13.7330,100.6910],['Suvarnabhumi',13.6980,100.7480]]}
+};
+const RIVER=[[13.98,100.47],[13.94,100.49],[13.90,100.505],[13.86,100.515],[13.835,100.522],[13.815,100.519],[13.795,100.512],[13.780,100.503],[13.771,100.499],[13.763,100.494],[13.752,100.4895],[13.745,100.4905],[13.740,100.4995],[13.736,100.506],[13.728,100.5115],[13.718,100.513],[13.709,100.508],[13.703,100.5035],[13.695,100.508],[13.688,100.522],[13.690,100.540],[13.700,100.556],[13.704,100.568],[13.695,100.578],[13.680,100.572],[13.668,100.560],[13.640,100.555],[13.600,100.575],[13.560,100.590],[13.50,100.595]];
+const pts=a=>a.map(([la,ln])=>px(la,ln).map(v=>v.toFixed(1)).join(',')).join(' ');
+const KEY=new Set(['Siam','Asok','Mo Chit','Saphan Taksin','Phaya Thai','Ratchathewi','Chit Lom','Sanam Chai','Wat Mangkon','Hua Lamphong','Phra Ram 9','Phetchaburi','Ratchaprarop','Makkasan','Suvarnabhumi','Chong Nonsi','Sala Daeng','National Stadium','Charoen Nakhon','Krung Thon Buri','Lumphini','Sukhumvit','Bang Phai','QSNCC','Victory Monument']);
+
+let g='';
+g+=`<rect x="-3000" y="-3000" width="${W+6000}" height="${H+6000}" fill="var(--sand)"/>`;
+g+=GEO.prov.map(p=>`<path d="${p.d}" fill="var(--sand)" stroke="#e2cfc8" stroke-width="3" stroke-dasharray="14 8"/>`).join('');
+g+=`<path d="${GEO.bkk}" fill="var(--paper)" stroke="none"/>`;
+g+=GEO.khet.map(k=>`<path d="${k.d}" fill="none" stroke="var(--rose)" stroke-width="1.6"/>`).join('');
+g+=`<path d="${GEO.bkk}" fill="none" stroke="#e7a9b8" stroke-width="5" stroke-linejoin="round"/>`;
+g+=GEO.prov.map(p=>`<text x="${p.c[0]}" y="${p.c[1]}" class="lbl prov" text-anchor="middle">${p.n}</text>`).join('');
+g+=GEO.khet.map(k=>`<text x="${k.c[0]}" y="${k.c[1]}" class="lbl khet" text-anchor="middle">${esc(k.n)}</text>`).join('');
+g+=`<polyline points="${pts(RIVER)}" fill="none" stroke="var(--water)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`;
+const[rx,ry]=px(13.79,100.508);g+=`<text x="${rx}" y="${ry}" class="lbl riv" transform="rotate(-62 ${rx} ${ry})">Chao Phraya</text>`;
+const[bx,by]=px(13.84,100.62);g+=`<text x="${bx}" y="${by}" class="lbl bkkt" text-anchor="middle">BANGKOK</text>`;
+g+=Object.values(LINES).map(l=>`<polyline points="${pts(l.s.map(s=>[s[1],s[2]]))}" fill="none" stroke="${l.c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+const seen=new Set();
+const NM={Asok:'Asok · Sukhumvit',Makkasan:'Makkasan · Phetchaburi','Sala Daeng':'Sala Daeng · Si Lom'};['Sukhumvit','Phetchaburi'].forEach(n=>KEY.delete(n));
+let stl='';
+g+=Object.values(LINES).map(l=>l.s.map(([n,a,b])=>{const[x,y]=px(a,b);const k=KEY.has(n)&&!seen.has(n);if(k){seen.add(n);stl+=`<text x="${x+8}" y="${y-7}" class="lbl st">${NM[n]||n}</text>`}return`<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="${l.c}" stroke-width="2.5"/>`}).join('')).join('');
+g+=`<g id="stl">${stl}</g>`;
+const[hx,hy]=px(HOTEL.lat,HOTEL.lng);
+g+=`<g id="baseRing"><circle cx="${hx}" cy="${hy}" r="26" fill="#c8708a22" stroke="#c8708a" stroke-width="2"><animate attributeName="r" values="20;40;20" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle></g>`;
+g+=`<g id="route"></g><g id="pins"></g><g id="veh"></g><g id="me"></g>`;
+svg.innerHTML=`<defs><linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><style>.lbl{font-family:inherit;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}.prov{font-size:30px;font-weight:900;fill:#cdb6ab;letter-spacing:4px;stroke:var(--sand)}.khet{font-size:12px;font-weight:700;fill:#d4a3b0}.riv{font-size:16px;font-weight:800;fill:#8fa7b3;stroke:var(--water)}.bkkt{font-size:44px;font-weight:900;fill:#e7a9b8;letter-spacing:10px;opacity:.7}.st{font-size:11px;font-weight:800;fill:var(--ink)}.simmode .khet,.simmode .prov{display:none}.pin{cursor:pointer}.pi{animation:pop .4s ease both;transform-box:fill-box;transform-origin:50% 100%}.pin text.n{font-size:13px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px}</style>`+g;
+
+// ===== pins & viewbox =====
+let filt='all',query='';
+const match=p=>(filt==='all'||p.cat===filt||(filt==='halal'&&p.halal)||p.id==='hotel')&&(!query||(p.n+' '+p.d+' '+CATS[p.cat].n+' '+p.th).toLowerCase().includes(query));
+function drawPins(){clearTimeout(drawPins.t);drawPins.t=setTimeout(()=>{if(!simOn)declutter()},700);
+  $('pins').innerHTML=P.filter(match).map((p,i)=>{const[x,y]=px(p.lat,p.lng),c=CATS[p.cat],big=p.id==='hotel';const r=big?19:15;
+   return`<g class="pin" data-id="${p.id}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}"><g class="pi" style="animation-delay:${(i%12)*25}ms"><ellipse cx="0" cy="3" rx="8" ry="3" fill="#00000022"/><path d="M0 2 L-8 -${r} A${r} ${r} 0 1 1 8 -${r} Z" fill="${c.c}" stroke="#fff" stroke-width="3" transform="translate(0,-${r*.6})"/><g transform="translate(${-r*.62},${-r*1.75-r*.62}) scale(${r*1.24/24})" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${icp(c.e)}</g><text class="n" x="${r+2}" y="-${r*1.6}">${esc(p.n)}</text></g></g>`}).join('');
+}
+let vb;
+function home(){const w=Math.max(380,svg.clientWidth*1.15),h=w*(svg.clientHeight/Math.max(1,svg.clientWidth)||1.6);vb={x:hx-w*.55,y:hy-h*.45,w,h};apply()}
+let dct=0;function declutter(){const boxes=[];const hit=(r,own)=>boxes.some(b=>b.o!==own&&r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top);
+ const pins=simOn?[]:[...svg.querySelectorAll('.pin')].sort((a,b)=>(b.dataset.id==='hotel')-(a.dataset.id==='hotel'));
+ svg.querySelectorAll('#route .pg').forEach(e=>{const r=e.getBoundingClientRect();boxes.push({left:r.left-4,right:r.right+4,top:r.top-4,bottom:r.bottom+4,o:e})});
+ pins.forEach(p=>{const r=p.querySelector('path').getBoundingClientRect();boxes.push({left:r.left,right:r.right,top:r.top,bottom:r.bottom,o:p})});
+ const take=(el,own,pad=2)=>{if(!el||el.style.display==='none')return;el.style.visibility='';const r=el.getBoundingClientRect();if(!r.width)return;if(hit(r,own))el.style.visibility='hidden';else boxes.push({left:r.left-pad,right:r.right+pad,top:r.top-1,bottom:r.bottom+1,o:el})};
+ pins.forEach(p=>take(p.querySelector('text.n'),p));svg.querySelectorAll('.st').forEach(e=>take(e,e));svg.querySelectorAll('.khet').forEach(e=>take(e,e,6));svg.querySelectorAll('.prov').forEach(e=>take(e,e,6))}
+function apply(){if(!vb)return;if(!simOn){clearTimeout(dct);dct=setTimeout(declutter,90)}svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const s=vb.w/Math.max(1,svg.clientWidth);
+ const k=Math.min(1.5,Math.max(.45,s*.8));
+ svg.querySelectorAll('.pin').forEach(n=>n.setAttribute('transform',`translate(${n.dataset.x},${n.dataset.y}) scale(${k})`));
+ svg.querySelectorAll('.st').forEach(n=>n.style.display=s>1.6?'none':'');
+ svg.querySelectorAll('.pin text.n').forEach(n=>n.style.display=s>1.25||simOn?'none':'');
+ svg.querySelectorAll('.khet').forEach(n=>n.style.display=s>2.4?'none':'');}
+function zoom(f,cx,cy){const nw=Math.min(W*1.2,Math.max(150,vb.w*f)),k=nw/vb.w;cx=cx??vb.x+vb.w/2;cy=cy??vb.y+vb.h/2;vb={x:cx-(cx-vb.x)*k,y:cy-(cy-vb.y)*k,w:nw,h:vb.h*k};apply()}
+const toSvg=e=>{const r=svg.getBoundingClientRect();return[vb.x+(e.clientX-r.left)/r.width*vb.w,vb.y+(e.clientY-r.top)/r.height*vb.h]};
+const ptrs=new Map();let last=null,moved=0,pinch=0;
+svg.addEventListener('pointerdown',e=>{if(simOn)return;svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,e);moved=0;last=e;if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}});
+svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,e);const r=svg.getBoundingClientRect();
+ if(ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch){const[cx,cy]=toSvg({clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2});zoom(pinch/d,cx,cy)}pinch=d;moved=9;return}
+ if(!last)return;const dx=e.clientX-last.clientX,dy=e.clientY-last.clientY;moved+=Math.abs(dx)+Math.abs(dy);vb.x-=dx/r.width*vb.w;vb.y-=dy/r.height*vb.h;last=e;apply()});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;last=ptrs.size?[...ptrs.values()][0]:null};
+svg.addEventListener('pointerup',e=>{const tap=moved<6&&ptrs.size===1;up(e);if(tap&&!simOn){const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.pin');if(t)openSheet(t.dataset.id)}});
+svg.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',e=>{e.preventDefault();if(simOn)return;const[cx,cy]=toSvg(e);zoom(e.deltaY>0?1.15:1/1.15,cx,cy)},{passive:false});
+$('zin').onclick=()=>zoom(1/1.4);$('zout').onclick=()=>zoom(1.4);$('zhome').onclick=home;
+function flyTo(p){const[x,y]=px(p.lat,p.lng);const w=Math.min(vb.w,900),h=w*vb.h/vb.w;vb={x:x-w/2,y:y-h*.35,w,h};apply()}
+
+$('chips').innerHTML=[['all','Semua','grid'],...Object.entries(CATS).filter(([k])=>k!=='hotel').map(([k,v])=>[k,v.n,v.e]),['halal','Halal','moon']].map(([k,n,e])=>`<button class="chip${k==='all'?' on':''}" data-c="${k}">${ic(e)} ${n}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.c;$('chips').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));render()};
+
+function render(){drawPins();apply();
+ const L=P.filter(match);
+ $('plist').innerHTML=L.length?L.map(p=>{const c=CATS[p.cat];return`<button class="pcard" data-id="${p.id}"><span class="pdot" style="background:${c.c}2e;color:${c.c}">${ic(c.e)}</span><span><b>${esc(p.n)}</b><small>${p.halal?'Halal · ':''}${c.n} · ${esc(p.hrs)}</small></span><span class="fee">${esc(p.fee)}</span></button>`}).join(''):'<div class="empty">Nggak ketemu, coba kata lain</div>';
+}
+$('plist').onclick=e=>{const b=e.target.closest('.pcard');if(b){show('mapView');const p=P.find(x=>x.id===b.dataset.id);setTimeout(()=>{flyTo(p);openSheet(p.id)},30)}};
+$('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();const L=P.filter(match);if(query&&L.length===1)flyTo(L[0])});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const L=P.filter(match).filter(p=>p.id!=='hotel');if(L[0]){show('mapView');flyTo(L[0]);openSheet(L[0].id)}e.target.blur()}});
+
+function openSheet(id){const p=P.find(x=>x.id===id),c=CATS[p.cat];const opts=[...p.tr,...taxiOpts(p)];
+ const gm=`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;const can=id!=='hotel';
+ $('sheetBody').innerHTML=`<h2><span style="color:${c.c}">${ic(c.e)}</span> ${esc(p.n)}</h2><span class="th">${esc(p.th)}</span>
+ <div class="meta"><span>${ic('ticket')} ${esc(p.fee)}</span><span>${ic('clock')} ${esc(p.hrs)}</span><span style="background:${c.c}2e">${c.n}</span></div>
+ <p>${esc(p.d)}</p><p>${ic('bulb')} <b>Tips:</b> ${esc(p.tip)}</p>
+ ${p.halal?`<p>${ic('moon')} <b>Halal</b> (sesuai sumber; tetap cek sertifikat di lokasi)</p>`:''}
+ ${can?`<div class="acts"><button id="simBtn">${ic('play')} Simulasi berangkat</button><button id="simBack" class="alt">${ic('home')} Simulasi pulang</button></div>`:''}
+ ${opts.length?`<h3 style="margin:12px 0 2px;font-size:17px">Cara ke sana dari Pratunam</h3>`+opts.map(o=>`<div class="opt"><span class="ic">${ic(o.m)}</span><span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span><span class="pr">${esc(o.c)}<small>${costIdr(o.c)}</small></span></div>`).join(''):''}
+ <div class="acts"><button class="alt" id="cpTh">${ic('copy')} Salin nama Thai</button><a class="alt" href="${gm}" target="_blank" rel="noopener">${ic('compass')} Google Maps</a></div>`;
+ $('sheet').classList.add('on');
+ if(can){$('simBtn').onclick=()=>startSim(id,'go');$('simBack').onclick=()=>startSim(id,'back')}
+ $('cpTh').onclick=async()=>{try{await navigator.clipboard.writeText(p.th);toast('Nama Thai tersalin')}catch{toast('Tunjukkan label pink ke sopir')}};
+}
+$('closeSheet').onclick=()=>$('sheet').classList.remove('on');
+function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2600)}
+
+// ===== ROUTES for simulation =====
+const ST=(k,n)=>{const s=LINES[k].s.find(x=>x[0]===n);return{lat:s[1],lng:s[2],n}};
+const PL=id=>P.find(p=>p.id===id);
+const PT=(lat,lng,n)=>({lat,lng,n});
+const BASE=PT(HOTEL.lat,HOTEL.lng,'Pratunam');
+const MODE={
+ walk:{e:'walk',n:'Jalan kaki',spd:.55},grab:{e:'car',n:'Grab',spd:1.4,col:'#c8708a'},
+ bts:{e:'train',spd:2.1},silom:{e:'train',spd:2.1},mrt:{e:'train',spd:2.1},arl:{e:'train',spd:2.6},gold:{e:'train',spd:1.6},
+ boat:{e:'boat',n:'Perahu',spd:1.1,col:'#6f9bb5'},canal:{e:'boat',n:'Perahu kanal Saen Saep',spd:1.2,col:'#6f9bb5'}
+};
+const lineLeg=(k,a,b)=>{const s=LINES[k].s,i=s.findIndex(x=>x[0]===a),j=s.findIndex(x=>x[0]===b);const sl=i<=j?s.slice(i,j+1):s.slice(j,i+1).reverse();
+ const n=sl.length-1;const fare={bts:Math.min(47,17+4*(n-1)),silom:Math.min(47,17+4*(n-1)),mrt:Math.min(44,17+3*(n-1)),arl:b==='Suvarnabhumi'||a==='Suvarnabhumi'?45:Math.min(45,15+6*(n-1)),gold:17}[k];
+ return{m:k,t:`${LINES[k].n}: ${a} → ${b}`,s:`${n} stasiun`,pts:sl.map(x=>({lat:x[1],lng:x[2]})),min:Math.round(n*2.3+4),c:[fare,fare],stops:sl.map(x=>x[0])}};
+const walk=(a,b,label)=>{const km=hav(a,b)*1.25;const mid={lat:a.lat+(b.lat-a.lat)*.5+(b.lng-a.lng)*.08,lng:a.lng+(b.lng-a.lng)*.5};return{m:'walk',t:label||`Jalan ke ${b.n||'tujuan'}`,s:`±${Math.max(2,Math.round(km*13))} menit`,pts:[a,mid,b],min:Math.max(2,Math.round(km*13)),c:[0,0]}};
+const road=(a,b)=>{const mlng=(a.lng+b.lng)/2;return[a,{lat:a.lat,lng:a.lng+(mlng-a.lng)*.6},{lat:a.lat+(b.lat-a.lat)*.15,lng:mlng},{lat:b.lat-(b.lat-a.lat)*.15,lng:mlng},{lat:b.lat,lng:b.lng-(b.lng-mlng)*.6},b]};
+const grab=(a,b,label)=>{const km=hav(a,b)*1.35;return{m:'grab',t:label||`Grab ke ${b.n||'tujuan'}`,s:`±${km.toFixed(1)} km`,pts:road(a,b),min:Math.round(km*4+5),c:grabEst(km)}};
+const boat=(m,arr,label,c,min,rt)=>({m,t:label,rt,s:'',pts:arr.map(([lat,lng])=>({lat,lng})),min,c});
+const dest=id=>{const p=PL(id);return{lat:p.lat,lng:p.lng,n:p.n}};
+const RP=ST('arl','Ratchaprarop'),MK=ST('arl','Makkasan'),PB=ST('mrt','Phetchaburi'),RT=ST('bts','Ratchathewi');
+const viaMRT=(stn,id,ex)=>[walk(BASE,RP,'Jalan ke ARL Ratchaprarop'),lineLeg('arl','Ratchaprarop','Makkasan'),walk(MK,PB,'Transfer ke MRT Phetchaburi'),lineLeg('mrt','Phetchaburi',stn),...(ex||[walk(ST('mrt',stn),dest(id))])];
+const viaBTS=(legs,id,endSt,endLine)=>[grab(BASE,RT,'Grab ke BTS Ratchathewi'),...legs,walk(ST(endLine,endSt),dest(id))];
+const SATHORN=PT(13.7187,100.5135,'Dermaga Sathorn');
+const ROUTES={
+ bkk:[walk(BASE,RP,'Jalan ke ARL Ratchaprarop'),lineLeg('arl','Ratchaprarop','Suvarnabhumi')],
+ gp:viaMRT('Sanam Chai','gp'),wp:viaMRT('Sanam Chai','wp'),
+ wa:viaMRT('Sanam Chai','wa',[walk(ST('mrt','Sanam Chai'),PT(13.7466,100.4915,'Dermaga Tha Tien'),'Jalan ke Dermaga Tha Tien'),boat('boat',[[13.7466,100.4915],[13.7455,100.4902],[13.7442,100.4896]],'Perahu nyebrang ke Wat Arun',[5,5],5,'Perahu nyebrang ke Dermaga Tha Tien')]),
+ gm:[walk(BASE,PT(13.7505,100.5418,'Dermaga Pratunam'),'Jalan ke Dermaga Pratunam'),boat('canal',[[13.7505,100.5418],[13.7508,100.5330],[13.7522,100.5240],[13.7540,100.5160],[13.7552,100.5100],[13.7556,100.5068]],'Perahu kanal Saen Saep → Phan Fa',[15,20],15,'Perahu kanal Saen Saep → Dermaga Pratunam'),walk(PT(13.7556,100.5068,'Dermaga Phan Fa'),dest('gm'))],
+ wt:viaMRT('Hua Lamphong','wt'),wpn:viaMRT('Bang Phai','wpn'),yw:viaMRT('Wat Mangkon','yw'),tn:viaMRT('Hua Lamphong','tn'),jf:viaMRT('Phra Ram 9','jf'),bk:viaMRT('QSNCC','bk'),
+ cj:viaBTS([lineLeg('bts','Ratchathewi','Mo Chit')],'cj','Mo Chit','bts'),
+ sp:viaBTS([lineLeg('bts','Ratchathewi','Siam')],'sp','Siam','bts'),
+ bt:viaBTS([lineLeg('bts','Ratchathewi','Siam'),lineLeg('silom','Siam','National Stadium')],'bt','National Stadium','silom'),
+ mk:viaBTS([lineLeg('bts','Ratchathewi','Siam'),lineLeg('silom','Siam','Chong Nonsi')],'mk','Chong Nonsi','silom'),
+ lp:viaBTS([lineLeg('bts','Ratchathewi','Siam'),lineLeg('silom','Siam','Sala Daeng')],'lp','Sala Daeng','silom'),
+ ics:viaBTS([lineLeg('bts','Ratchathewi','Siam'),lineLeg('silom','Siam','Krung Thon Buri'),lineLeg('gold','Krung Thon Buri','Charoen Nakhon')],'ics','Charoen Nakhon','gold'),
+ as:[grab(BASE,RT,'Grab ke BTS Ratchathewi'),lineLeg('bts','Ratchathewi','Siam'),lineLeg('silom','Siam','Saphan Taksin'),walk(ST('silom','Saphan Taksin'),SATHORN,'Jalan ke Dermaga Sathorn'),boat('boat',[[13.7187,100.5135],[13.712,100.511],[13.706,100.506],[13.7046,100.5040]],'Perahu shuttle Asiatique',[0,0],12,'Perahu shuttle ke Dermaga Sathorn')],
+ t21:[walk(BASE,ST('bts','Chit Lom'),'Jalan ke BTS Chit Lom'),lineLeg('bts','Chit Lom','Asok'),walk(ST('bts','Asok'),dest('t21'))],
+ pl:[walk(BASE,dest('pl'))],cw:[walk(BASE,dest('cw'))],by:[walk(BASE,dest('by'))],er:[walk(BASE,dest('er'))],
+ ks:null,
+ goang:[walk(BASE,dest('goang'))],pm:[walk(BASE,dest('pm'))],sr:[walk(BASE,dest('sr'))],bigc:[walk(BASE,dest('bigc'))],kbri:[walk(BASE,dest('kbri'))],alsana:[walk(BASE,dest('alsana'))],farida:[walk(BASE,dest('farida'))],
+ bum:[walk(BASE,ST('bts','Chit Lom'),'Jalan ke BTS Chit Lom'),lineLeg('bts','Chit Lom','Nana'),walk(ST('bts','Nana'),dest('bum'))]
+};
+const canalTo=id=>[walk(BASE,PT(13.7505,100.5418,'Dermaga Pratunam'),'Jalan ke Dermaga Pratunam'),boat('canal',[[13.7505,100.5418],[13.7508,100.5330],[13.7522,100.5240],[13.7540,100.5160],[13.7552,100.5100],[13.7556,100.5068]],'Perahu kanal Saen Saep → Phan Fa',[15,20],15,'Perahu kanal Saen Saep → Dermaga Pratunam'),walk(PT(13.7556,100.5068,'Dermaga Phan Fa'),dest(id))];
+ROUTES.jayfai=canalTo('jayfai');ROUTES.thip=canalTo('thip');
+const grabOnly=id=>id==='bkk'?[grab(BASE,dest('bkk'),'Grab langsung ke bandara (via tol)')]:[grab(BASE,dest(id),'Grab langsung ke tujuan')];
+const WALKONLY=new Set(Object.keys(ROUTES).filter(k=>ROUTES[k]&&ROUTES[k].every(l=>l.m==='walk')));
+
+// ===== SIM ENGINE =====
+let simOn=false,sim=null,raf=0,speed=1,FY=.5;
+const sideHud=()=>matchMedia('(orientation:landscape) and (max-height:520px)').matches||innerWidth>=700;
+function reverseLegs(legs){return legs.slice().reverse().map(l=>{const pts=l.pts.slice().reverse(),end=pts[pts.length-1],toBase=end===BASE||(end.lat===BASE.lat&&end.lng===BASE.lng);let t;
+ if(l.stops)t=`${LINES[l.m].n}: ${l.stops.at(-1)} → ${l.stops[0]}`;
+ else if(l.m==='walk')t=toBase?'Jalan pulang ke Pratunam':`Jalan ke ${end.n||'stasiun'}`;
+ else if(l.m==='grab')t=toBase?'Grab pulang ke Pratunam':`Grab ke ${end.n||'tujuan'}`;
+ else t=l.rt||l.t;return{...l,pts,t,stops:l.stops?.slice().reverse()}})}
+function buildSim(id,variant,dir){
+ let legs=(variant==='grab'||!ROUTES[id])?grabOnly(id):ROUTES[id];if(dir==='back')legs=reverseLegs(legs);
+ const L=legs.map(l=>{const p=l.pts.map(q=>px(q.lat,q.lng));const seg=[];let len=0;for(let i=1;i<p.length;i++){const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);seg.push(d);len+=d}
+  const dur=Math.max(2.2,len/(MODE[l.m].spd*60));return{...l,p,seg,len,dur}});
+ const raw=L.reduce((s,l)=>s+l.dur,0),tgt=Math.max(14,Math.min(26,raw));L.forEach(l=>l.dur*=tgt/raw);
+ let t=0;L.forEach(l=>{l.t0=t;t+=l.dur});
+ return{id,variant,dir,L,T:t,now:0,playing:false,cam:null};
+}
+function at(l,d){d=Math.max(0,Math.min(l.len,d));let i=0;while(i<l.seg.length-1&&d>l.seg[i]){d-=l.seg[i];i++}const a=l.p[i],b=l.p[i+1]||a,f=l.seg[i]?d/l.seg[i]:0;return{x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f,ang:Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI}}
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16);const f=c=>Math.max(0,Math.min(255,Math.round(c*k)));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+function box3d(w,h,hgt,col,ang,roof){// extruded box: layers going "up" (screen -y in tilted plane)
+ let s='';for(let i=0;i<hgt;i+=1.5)s+=`<g transform="translate(0,${-i}) rotate(${ang})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h*.3}" fill="${shade(col,.72)}"/></g>`;
+ s+=`<g transform="translate(0,${-hgt}) rotate(${ang})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h*.3}" fill="${col}"/>${roof||''}<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h*.45}" rx="${h*.25}" fill="url(#gTop)"/></g>`;
+ return s}
+function vehicle(l,d){
+ const q=at(l,d),M=MODE[l.m];let s=`<g transform="translate(${q.x.toFixed(1)},${q.y.toFixed(1)})">`;
+ if(l.m==='grab'){s+=`<ellipse rx="16" ry="9" cy="3" fill="#0000002a"/>`+box3d(26,14,7,'#7fb98f',q.ang,`<rect x="-3" y="-5.5" width="10" height="11" rx="3" fill="#2d3a40" opacity=".8"/><rect x="9" y="-5" width="3" height="3" rx="1" fill="#ffe7a3"/><rect x="9" y="2" width="3" height="3" rx="1" fill="#ffe7a3"/>`)+`<text y="-22" text-anchor="middle" font-size="11" font-weight="900" fill="#3f7d52" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Grab</text>`}
+ else if(l.m==='walk'){const b=Math.sin(performance.now()/120)*1.5;s+=`<ellipse rx="7" ry="4" cy="2" fill="#0000002a"/><g transform="translate(0,${b})"><rect x="-4" y="-16" width="8" height="13" rx="4" fill="#c8708a"/><circle cy="-20" r="5" fill="#f3c9a8" stroke="#4a383e" stroke-width="1.2"/></g>`}
+ else if(l.m==='boat'||l.m==='canal'){s+=`<ellipse rx="18" ry="8" cy="3" fill="#00000022"/>`+box3d(30,13,5,'#f6f5f2',q.ang,`<rect x="-8" y="-4" width="14" height="8" rx="2" fill="#6f9bb5"/>`)}
+ else{const col=LINES[l.m].c;for(let k=0;k<3;k++){const p=at(l,d-k*30);s+=`</g><g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><ellipse rx="17" ry="8" cy="3" fill="#0000002a"/>`+box3d(28,12,8,col,p.ang,`<rect x="-11" y="-3" width="22" height="6" rx="2" fill="#2d3a40" opacity=".55"/>`)}}
+ return s+'</g>'}
+function drawRoute(){const S=sim;$('route').innerHTML=S.L.map((l,i)=>{const col=MODE[l.m].col||(LINES[l.m]?.c)||'#c8708a';const pts=l.p.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+ return`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${l.m==='walk'?4:9}" stroke-linecap="round" stroke-linejoin="round" opacity=".25" ${l.m==='walk'?'stroke-dasharray="2 8"':''}/><polyline id="tr${i}" points="${pts}" fill="none" stroke="${col}" stroke-width="${l.m==='walk'?4:9}" stroke-linecap="round" stroke-linejoin="round" ${l.m==='walk'?'stroke-dasharray="2 8"':`stroke-dasharray="${l.len} ${l.len}" stroke-dashoffset="${l.len}"`}/>`}).join('')+
+ [S.L[0].p[0],S.L[S.L.length-1].p.at(-1)].map((p,i)=>{const isBase=S.dir==='back'?i===1:i===0;return`<g transform="translate(${p[0]},${p[1]})">${pillar(isBase?'#c8708a':'#8ea8c9',isBase?'BASE':(S.dir==='back'?'DARI SINI':'TUJUAN'))}</g>`}).join('')}
+function pillar(col,t){let s='<g class="pg"><ellipse rx="14" ry="6" fill="#0000002a"/>';for(let i=0;i<34;i+=2)s+=`<ellipse cy="${-i}" rx="9" ry="4.5" fill="${shade(col,.75)}"/>`;s+=`<ellipse cy="-34" rx="9" ry="4.5" fill="${col}"/><rect class="pl" x="-26" y="-58" width="52" height="18" rx="9" fill="${col}"/><text y="-45" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${t}</text></g>`;return s}
+function legIndex(t){const L=sim.L;for(let i=0;i<L.length;i++)if(t<L[i].t0+L[i].dur)return i;return L.length-1}
+function frame(ts){if(!sim)return;if(sim.playing){const dt=Math.min(.05,(ts-(sim.lt||ts))/1000)*speed;sim.now=Math.min(sim.T,sim.now+dt);if(sim.now>=sim.T){sim.playing=false;hud()}}sim.lt=ts;
+ const i=legIndex(sim.now),l=sim.L[i],d=(sim.now-l.t0)/l.dur*l.len;
+ sim.L.forEach((x,j)=>{const el=$('tr'+j);if(el&&x.m!=='walk')el.setAttribute('stroke-dashoffset',j<i?0:j>i?x.len:x.len-d)});
+ $('veh').innerHTML=vehicle(l,d);
+ const q=at(l,d);const tw=svg.clientWidth*.7*(innerWidth>=700?.75:1),th=tw*svg.clientHeight/Math.max(1,svg.clientWidth);const side=sideHud();const tx=q.x-tw*(side?.36:.5),ty=q.y-th*(side?.56:FY);
+ if(!sim.cam)sim.cam={x:tx,y:ty};sim.cam.x+=(tx-sim.cam.x)*.08;sim.cam.y+=(ty-sim.cam.y)*.08;vb={x:sim.cam.x,y:sim.cam.y,w:tw,h:th};apply();
+ if(i!==sim.li){sim.li=i;hudSteps()}
+ if(!sim.dc||ts-sim.dc>450){sim.dc=ts;declutter()}
+ const cost=sim.L.slice(0,i+1).reduce((s,x)=>[s[0]+x.c[0],s[1]+x.c[1]],[0,0]);const mins=sim.L.slice(0,i).reduce((s,x)=>s+x.min,0)+Math.round(l.min*(d/Math.max(1,l.len)));
+ const ce=$('hudCost');if(ce){ce.textContent=fmtR(cost);$('hudMin').textContent='±'+mins+' mnt'}
+ raf=requestAnimationFrame(frame)}
+const fmtR=c=>c[0]===c[1]?`${c[0]} ฿`:`${c[0]}–${c[1]} ฿`;
+function startSim(id,dir){dir=dir||'go';$('sheet').classList.remove('on');show('mapView');simOn=true;document.body.classList.add('sim');$('stage').classList.add('tilt');
+ $('pins').style.display='none';$('baseRing').style.display='none';svg.classList.add('simmode');
+ const v=WALKONLY.has(id)?'walk':(ROUTES[id]?'train':'grab');sim=buildSim(id,v==='walk'?'train':v,dir);sim.v=v;drawRoute();hud();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);setTimeout(()=>{if(sim){sim.playing=true;hud()}},900)}
+function stopSim(){simOn=false;sim=null;cancelAnimationFrame(raf);document.body.classList.remove('sim');$('stage').classList.remove('tilt');$('route').innerHTML='';$('veh').innerHTML='';$('pins').style.display='';$('baseRing').style.display='';svg.classList.remove('simmode');svg.querySelectorAll('.lbl').forEach(e=>e.style.visibility='');$('hud').innerHTML='';home()}
+function hud(){const p=PL(sim.id),S=sim;const tot=S.L.reduce((s,x)=>[s[0]+x.c[0],s[1]+x.c[1]],[0,0]),mins=S.L.reduce((s,x)=>s+x.min,0);
+ const modes=WALKONLY.has(S.id)?'':(ROUTES[S.id]?`<div class="mode"><button data-v="train" class="${S.variant!=='grab'?'on':''}">${ic('train')} Kereta + Grab</button><button data-v="grab" class="${S.variant==='grab'?'on':''}">${ic('car')} Full Grab</button></div>`:'');
+ const back=S.dir==='back';
+ $('hud').innerHTML=`<h3>${back?`${esc(p.n)} → Pratunam`:`Pratunam → ${esc(p.n)}`}</h3><div class="mode"><button data-d="go" class="${back?'':'on'}">${ic('arrow')} Berangkat</button><button data-d="back" class="${back?'on':''}">${ic('home')} Pulang</button></div><p class="sub">Estimasi per orang untuk kereta/perahu, per mobil untuk Grab${back?'. Kereta (BTS/MRT/ARL) beroperasi sampai sekitar tengah malam; kalau pulang lebih larut, pilih Full Grab.':''}</p>${modes}
+ <div class="tot"><div><small>Biaya jalan</small><b id="hudCost">0 ฿</b></div><div><small>Waktu jalan</small><b id="hudMin">0 mnt</b></div><div><small>Total rute</small><b>${fmtR(tot)}</b><small class="x">${idr(tot[0])}${tot[1]!==tot[0]?'–'+idr(tot[1]).slice(2):''} · ±${mins} mnt</small></div></div>
+ <div class="ctl"><button class="go" id="play">${S.playing?ic('pause')+' Jeda':S.now>=S.T?ic('replay')+' Ulangi':ic('play')+' Mulai'}</button><button id="spd">${speed}×</button><button id="exit">${ic('x')} Keluar</button></div>
+ <div class="steps" id="steps"></div><button class="more" id="more">${$('hud').classList.contains('full')?'▲ Ringkas':'▼ Lihat semua langkah & catatan'}</button>
+ <p class="note">Garis mobil & jalan kaki bersifat ilustrasi (bukan jalan sebenarnya). Tarif kereta per jarak & Grab adalah estimasi; harga Grab pasti cek di aplikasi.</p>`;
+ hudSteps();
+ $('play').onclick=()=>{if(S.now>=S.T){S.now=0;S.cam=null;S.li=-1}S.playing=!S.playing;hud()};
+ $('spd').onclick=()=>{speed=speed===1?2:speed===2?4:1;hud()};
+ $('exit').onclick=stopSim;
+ $('more').onclick=()=>{$('hud').classList.toggle('full');hud()};
+ $('hud').querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{const id=S.id;sim=buildSim(id,b.dataset.v||S.variant,b.dataset.d||S.dir);drawRoute();sim.playing=true;hud()});
+}
+function hudSteps(){const S=sim,i=legIndex(S.now),fin=S.now>=S.T;const el=$('steps');if(!el)return;
+ el.innerHTML=S.L.map((l,j)=>{const M=MODE[l.m];return`<div class="step ${fin||j<i?'done':j===i?'now':''}"><span class="ic" style="${LINES[l.m]?`background:${LINES[l.m].c}44`:''}">${fin||j<i?ic('check'):ic(M.e)}</span><span><b>${esc(l.t)}</b><small>${esc(l.s)}${l.s?' · ':''}±${l.min} mnt</small></span><span class="c">${l.c[1]?fmtR(l.c):'Gratis'}</span></div>`}).join('')+(fin?`<div class="step now"><span class="ic">${ic('flag')}</span><span><b>${S.dir==='back'?'Sampai lagi di Pratunam!':`Sampai di ${esc(PL(S.id).n)}!`}</b><small>${S.dir==='back'?'Saatnya istirahat berdua':'Selamat bersenang-senang berdua'}</small></span><span></span></div>`:'');
+ el.querySelector('.now')?.scrollIntoView({block:'nearest'})}
+
+// geolocation
+$('locBtn').onclick=()=>{if(simOn)return;show('mapView');if(!navigator.geolocation)return toast('GPS tidak tersedia di sini');
+ navigator.geolocation.getCurrentPosition(pos=>{const{latitude:la,longitude:ln}=pos.coords;const[x,y]=px(la,ln);$('me').innerHTML=`<circle cx="${x}" cy="${y}" r="14" fill="#5b86d655"/><circle cx="${x}" cy="${y}" r="7" fill="#5b86d6" stroke="#fff" stroke-width="3"/>`;if(la<13.4||la>14.1||ln<100.2||ln>101.1){toast('Kamu belum di Bangkok nih')}else{flyTo({lat:la,lng:ln});toast('Ini posisi kamu')}},()=>toast('GPS diblokir. Buka file HTML langsung di browser HP untuk pakai GPS.'),{enableHighAccuracy:true,timeout:10000})};
+
+function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));$('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v!=='mapView'){$('sheet').classList.remove('on');if(simOn)stopSim()}try{localStorage.setItem('bkk-tab',v)}catch{}}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.v);if(b.dataset.v==='mapView')apply()}};
+
+const FARES=[
+ ['train','#c9566a','Airport Rail Link','Suvarnabhumi ↔ Ratchaprarop (dekat Pratunam)','±40–45 ฿'],
+ ['train','#7ccf6e','BTS Skytrain','Tarif per jarak; jalur perpanjangan bisa s/d 65 ฿','17–47 ฿'],
+ ['train','#5b86d6','MRT Biru','Tarif baru sejak 3 Juli 2026','17–44 ฿'],
+ ['train','#d6b24a','Gold Line','3 stasiun ke ICONSIAM, flat','17 ฿'],
+ ['boat','#6f9bb5','Perahu bendera oranye','Chao Phraya Express, flat sejak 20 Nov 2026','18 ฿'],
+ ['car','#d9a35f','Taksi argo','Buka pintu 35 ฿, + 50 ฿ kalau dari bandara','mulai 35 ฿'],
+ ['tuktuk','#e48a9e','Tuk-tuk','Perjalanan ±10 menit, wajib tawar','150–300 ฿']
+];
+const drawFares=()=>$('fares').innerHTML=FARES.map(([e,c,t,s,p])=>`<div class="fare"><span class="ic" style="background:${c}33;color:${c}">${ic(e)}</span><span><b>${t}</b><small>${s}</small></span><span class="pr">${p}<small style="color:var(--mute);font-weight:600">${costIdr(p)}</small></span></div>`).join('');
+drawFares();
+
+// ===== Expenses =====
+const ECAT={makan:['bowl','Makan & jajan','#e48a9e'],transport:['car','Transport','#8ea8c9'],belanja:['bag','Belanja','#8fb9a8'],tiket:['ticket','Tiket & atraksi','#d9a35f'],hotel:['bed','Hotel','#c8708a'],lain:['sparkle','Lainnya','#a99a8f']};
+const DAYS=['24 Des','25 Des','26 Des','27 Des','28 Des'];
+$('cat').innerHTML=Object.entries(ECAT).map(([k,v])=>`<option value="${k}">${v[1]}</option>`).join('');
+$('day').innerHTML=DAYS.map(d=>`<option>${d}</option>`).join('');
+const now=new Date();if(now.getMonth()===11&&now.getDate()>=24&&now.getDate()<=28)$('day').value=now.getDate()+' Des';
+let E=[],cur='THB',BUD=0;const KEYE='bkk-trip-expenses-v1';
+try{const s=JSON.parse(localStorage.getItem(KEYE)||'{}');E=s.e||[];if(s.rate)RATE=+s.rate;if(s.bud)BUD=+s.bud}catch{}
+$('rate').value=RATE;document.querySelectorAll('.rateTxt').forEach(n=>n.textContent=RATE);if(BUD)$('budget').value=BUD;
+const save=()=>{try{localStorage.setItem(KEYE,JSON.stringify({e:E,rate:RATE,bud:BUD}))}catch{}};
+const thb=x=>'฿'+Math.round(x).toLocaleString('id-ID');
+$('curSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;$('curSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+$('eform').addEventListener('submit',e=>{e.preventDefault();const a=parseFloat($('amt').value);if(!(a>0))return;
+ const t=cur==='THB'?a:a/RATE;E.unshift({id:Date.now(),t:+t.toFixed(2),cat:$('cat').value,day:$('day').value,note:$('note').value.trim(),at:new Date().toLocaleString('id-ID')});
+ $('amt').value='';$('note').value='';save();renderE();toast('Tercatat!')});
+$('rate').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){RATE=v;document.querySelectorAll('.rateTxt').forEach(n=>n.textContent=v);save();renderE();drawFares()}});
+$('budget').addEventListener('input',e=>{BUD=parseFloat(e.target.value)||0;save();renderE()});
+function bars(el,groups,colorOf,labelOf){const mx=Math.max(1,...Object.values(groups));const ks=Object.keys(groups);
+ el.innerHTML=ks.length?ks.map(k=>`<div class="row"><span>${labelOf(k)}</span><span class="track"><i style="width:${groups[k]/mx*100}%;background:${colorOf(k)}"></i></span><b>${thb(groups[k])}</b></div>`).join(''):'<div class="empty" style="padding:6px">Belum ada data</div>'}
+function renderE(){const tot=E.reduce((s,x)=>s+x.t,0);const days=new Set(E.map(x=>x.day)).size||1;
+ $('totT').textContent=thb(tot);$('totI').textContent=idr(tot);$('avgT').textContent=thb(tot/days);$('avgI').textContent=idr(tot/days);
+ const pct=BUD?Math.min(100,tot/BUD*100):0;$('budBar').style.width=pct+'%';$('budTxt').textContent=BUD?(tot<=BUD?`sisa ${thb(BUD-tot)} (${idr(BUD-tot)})`:`lewat ${thb(tot-BUD)}`):'';
+ const by=f=>E.reduce((o,x)=>(o[f(x)]=(o[f(x)]||0)+x.t,o),{});
+ const bc=by(x=>x.cat);bars($('byCat'),Object.fromEntries(Object.keys(ECAT).filter(k=>bc[k]).map(k=>[k,bc[k]])),k=>ECAT[k][2],k=>`<span style="color:${ECAT[k][2]}">${ic(ECAT[k][0])}</span> ${ECAT[k][1].split(' ')[0]}`);
+ const bd=by(x=>x.day);bars($('byDay'),Object.fromEntries(DAYS.filter(d=>bd[d]).map(d=>[d,bd[d]])),()=>'#8ea8c9',k=>k);
+ $('elist').innerHTML=E.length?E.map(x=>{const c=ECAT[x.cat]||ECAT.lain;return`<div class="eitem"><span class="ic" style="background:${c[2]}33;color:${c[2]}">${ic(c[0])}</span><span><b>${esc(x.note||c[1])}</b><small>${esc(x.day)}</small></span><span class="amt">${thb(x.t)}<small>${idr(x.t)}</small></span><button class="del" data-id="${x.id}" aria-label="Hapus">${ic('trash')}</button></div>`}).join(''):'<div class="empty">Belum ada pengeluaran. Catat jajan pertama kalian di Bangkok!</div>';
+}
+let undo=null;
+$('elist').onclick=e=>{const b=e.target.closest('.del');if(!b)return;const i=E.findIndex(x=>x.id==b.dataset.id);if(i<0)return;undo=[i,E[i]];E.splice(i,1);save();renderE();
+ const el=$('toast');el.innerHTML='Dihapus · <u style="cursor:pointer" id="undoB">Batal</u>';el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',4000);
+ $('undoB').onclick=()=>{if(undo){E.splice(undo[0],0,undo[1]);undo=null;save();renderE();el.style.display='none'}}};
+const csv=()=>['Hari,Kategori,Catatan,THB,IDR',...E.slice().reverse().map(x=>[x.day,(ECAT[x.cat]||ECAT.lain)[1],'"'+(x.note||'').replace(/"/g,'""')+'"',x.t,Math.round(x.t*RATE)].join(','))].join('\n');
+$('copyCsv').onclick=async()=>{try{await navigator.clipboard.writeText(csv());toast('Tersalin, tinggal paste ke Excel/Sheets')}catch{toast('Gagal menyalin di sini')}};
+$('dlCsv').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='pengeluaran-bangkok.csv';document.body.appendChild(a);a.click();a.remove();toast('Mengunduh… kalau tidak muncul, pakai tombol Salin')}catch{toast('Unduhan diblokir, pakai tombol Salin')}};
+
+// countdown
+{const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate()),st=new Date(2026,11,24),en=new Date(2026,11,28);const dd=Math.round((st-d0)/864e5);
+ const txt=dd>1?`${dd} hari lagi ke Bangkok`:dd===1?'Besok berangkat!':d0<=en?`Hari ke-${Math.round((d0-st)/864e5)+1} di Bangkok`:'Terima kasih, Bangkok!';$('cd').textContent=txt;$('cd2').textContent=txt}
+// splash
+{const sp=$('splash');let shown=false;try{shown=sessionStorage.getItem('bkk-splash')==='1'}catch{}
+ const hide=()=>{sp.classList.add('out');try{sessionStorage.setItem('bkk-splash','1')}catch{}};
+ if(shown)sp.remove();else{sp.onclick=hide;setTimeout(hide,2200)}}
+// draggable sheet
+{const sh=$('sheet'),gb=$('grab');let y0=null,dy=0;
+ gb.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;sh.style.transition='none';gb.setPointerCapture(e.pointerId)});
+ gb.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform=`translateY(${dy}px)`});
+ const end=()=>{if(y0===null)return;y0=null;sh.style.transition='';sh.style.transform='';if(dy>80)sh.classList.remove('on')};
+ gb.addEventListener('pointerup',end);gb.addEventListener('pointercancel',end)}
+// light haptics (Android)
+document.addEventListener('click',e=>{if(e.target.closest('button,.pcard,a')){try{navigator.vibrate&&navigator.vibrate(8)}catch{}}},true);
+render();renderE();
+if(innerWidth>=400&&innerHeight>=760)$('legend').open=true;
+requestAnimationFrame(()=>{home();try{const t=localStorage.getItem('bkk-tab');if(t&&$(t))show(t)}catch{}});
+new ResizeObserver(()=>{if(vb&&!simOn){vb.h=vb.w*(svg.clientHeight/Math.max(1,svg.clientWidth));apply()}}).observe(svg);
+}
+</script>
+<script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
